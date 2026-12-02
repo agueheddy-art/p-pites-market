@@ -169,7 +169,7 @@
       seller: "Pépites Market",
       category: "Beauté",
       price: 3500,
-      currency: "XAF",
+      currency: "XOF",
       discountPercent: 20,
       image: "./aspirateur-point-noir-achat.png",
       badge: "Offre du vendredi"
@@ -254,7 +254,7 @@
       const count = entries.reduce((sum, item) => sum + item.quantity, 0);
       const subtotal = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
       document.getElementById("cartCount").textContent = count;
-      document.getElementById("subtotal").textContent = formatPrice(subtotal, "XAF");
+      document.getElementById("subtotal").textContent = formatPrice(subtotal, "XOF");
       document.getElementById("checkoutButton").disabled = count === 0;
 
       const cartItems = document.getElementById("cartItems");
@@ -375,7 +375,7 @@
       const message = [
         "Bonjour Pépites Market, je souhaite valider cette commande :",
         ...orderLines,
-        `Total : ${formatPrice(total, "XAF")}`,
+        `Total : ${formatPrice(total, "XOF")}`,
         "",
         "Nom :",
         "Adresse de livraison à Cotonou :"
