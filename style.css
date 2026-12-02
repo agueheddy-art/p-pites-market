@@ -650,6 +650,18 @@
     .site-footer p { margin: 0; }
     .footer-whatsapp { color: var(--green); font-size: 13px; font-weight: 850; text-decoration: none; }
     .footer-whatsapp:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .footer-group-link {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+    .footer-group-link:hover { background: #254a36; }
+    .footer-group-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
     .footer-link {
       padding: 8px 0;
       border: 0;

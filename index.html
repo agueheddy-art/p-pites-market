@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pépites Market - Nos pépites du quotidien</title>
   <meta name="description" content="Découvrez des accessoires, objets utiles et nouveautés technologiques.">
-    <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="./assets/aspirateur-point-noir.png">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="announcement">Offre du vendredi · -20 % sur notre aspirateur de points noirs</div>
@@ -42,7 +43,7 @@
         <span class="hero-note">Prix du vendredi : 2 800 FCFA au lieu de 3 500 FCFA</span>
       </div>
       <div class="hero-product-visual">
-        <img src="aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
+        <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
         <span class="hero-edition">SÉLECTION BEAUTÉ · PÉPITES</span>
         <span class="hero-discount">−20 %<small>CHAQUE VENDREDI</small></span>
       </div>
@@ -94,6 +95,7 @@
     </a>
     <p>Les belles trouvailles commencent ici.</p>
     <a class="footer-whatsapp" href="https://wa.me/2290158243324" target="_blank" rel="noopener noreferrer">WhatsApp · 01 58 24 33 24 · Cotonou</a>
+    <a class="footer-group-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Rejoindre notre groupe WhatsApp</a>
     <button class="footer-link" id="openTerms">Conditions du site</button>
     <span class="footer-note">© 2026 Pépites Market</span>
   </footer>
@@ -111,7 +113,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison est payante : 1 000 FCFA par commande à Cotonou et dans les environs. Les frais sont ajoutés au sous-total dans le récapitulatif WhatsApp.</p>
+      <p>Les prix, moyens de paiement, zones, frais et délais de livraison devront être précisés avant l’ouverture des ventes. Les informations provisoires affichées sur le site ne constituent pas une offre de vente.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -153,7 +155,7 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
-      <div class="subtotal"><span>Articles</span><span id="subtotal">0 FCFA</span></div><div class="subtotal"><span>Livraison (par commande)</span><span>1 000 FCFA</span></div><div class="subtotal"><span>Total à payer</span><span id="cartTotal">0 FCFA</span></div>
+      <div class="subtotal"><span>Sous-total</span><span id="subtotal">0 FCFA</span></div>
       <button class="checkout-button" id="checkoutButton" disabled>Valider sur WhatsApp</button>
     </div>
   </aside>
@@ -161,7 +163,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script>
-    const DELIVERY_FEE = 1000; const products = [{
+    const products = [{
       id: 1,
       name: "Aspirateur de points noirs",
       seller: "Pépites Market",
@@ -169,7 +171,7 @@
       price: 3500,
       currency: "XAF",
       discountPercent: 20,
-      image: "aspirateur-point-noir-achat.png",
+      image: "./assets/aspirateur-point-noir-achat.png",
       badge: "Offre du vendredi"
     }];
 
@@ -208,7 +210,7 @@
           <div class="product-info">
             <span class="product-meta">${product.category}</span>
             <h3>${product.name}</h3>
-            <p class="seller">${product.seller} · Livraison : ${formatPrice(DELIVERY_FEE, product.currency)} par commande à Cotonou et environs</p>
+            <p class="seller">${product.seller}</p>
             <div class="product-footer">
               <div class="price-group">
                 <span class="price">${formatPrice(discounted ? salePrice(product) : product.price, product.currency)}</span>
@@ -252,7 +254,7 @@
       const count = entries.reduce((sum, item) => sum + item.quantity, 0);
       const subtotal = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
       document.getElementById("cartCount").textContent = count;
-      document.getElementById("subtotal").textContent = formatPrice(subtotal, "XAF"); document.getElementById("cartTotal").textContent = formatPrice(count ? subtotal + DELIVERY_FEE : 0, "XAF");
+      document.getElementById("subtotal").textContent = formatPrice(subtotal, "XAF");
       document.getElementById("checkoutButton").disabled = count === 0;
 
       const cartItems = document.getElementById("cartItems");
@@ -313,14 +315,14 @@
         const id = Number(whatsappOrder.dataset.whatsappOrder);
         const product = products.find(item => item.id === id);
         const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
-        const subtotal = currentPrice(product) * quantity; const total = subtotal + DELIVERY_FEE;
+        const total = currentPrice(product) * quantity;
         const message = [
           "Bonjour Pépites Market, je souhaite commander :",
-          `• ${product.name} × ${quantity} — ${formatPrice(subtotal, product.currency)}`,
-          `Sous-total : ${formatPrice(subtotal, product.currency)}`, `Livraison : ${formatPrice(DELIVERY_FEE, product.currency)} (Cotonou et environs)`, `Total à payer : ${formatPrice(total, product.currency)}`,
+          `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
+          `Total : ${formatPrice(total, product.currency)}`,
           "",
           "Nom :",
-          "Adresse de livraison (Cotonou et environs) :"
+          "Adresse de livraison à Cotonou :"
         ].join("\n");
         openWhatsApp(message);
       }
@@ -366,17 +368,17 @@
       })).filter(item => item.product);
       if (!entries.length) return;
 
-      const subtotal = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0); const total = subtotal + DELIVERY_FEE;
+      const total = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
       const orderLines = entries.map(({ product, quantity }) =>
         `• ${product.name} × ${quantity} — ${formatPrice(currentPrice(product) * quantity, product.currency)}`
       );
       const message = [
         "Bonjour Pépites Market, je souhaite valider cette commande :",
         ...orderLines,
-        `Sous-total : ${formatPrice(subtotal, "XAF")}`, `Livraison : ${formatPrice(DELIVERY_FEE, "XAF")} (Cotonou et environs)`, `Total à payer : ${formatPrice(total, "XAF")}`,
+        `Total : ${formatPrice(total, "XAF")}`,
         "",
         "Nom :",
-        "Adresse de livraison (Cotonou et environs) :"
+        "Adresse de livraison à Cotonou :"
       ].join("\n");
       openWhatsApp(message);
     });
@@ -417,7 +419,7 @@
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison coûte 1 000 FCFA par commande à Cotonou et dans les environs. Pour les retours, consultez les conditions du site.";
+        return "Les modalités de livraison et de retour restent à définir. Consultez les conditions du site, qui sont encore en préparation.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
