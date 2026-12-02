@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pépites Market - Nos pépites du quotidien</title>
+  <meta name="description" content="Découvrez des accessoires, objets utiles et nouveautés technologiques.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Offre du vendredi · -20 % sur notre aspirateur de points noirs</div>
+  <header>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#" aria-label="Pépites Market accueil">
+        <span class="brand-mark">🌶️</span>
+        Pépites Market
+      </a>
+      <div class="nav-links">
+        <a href="#boutique">La boutique</a>
+        <a href="#boutique">Découvrir</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" aria-label="Rechercher" id="focusSearch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <button class="cart-button" id="openCart" aria-label="Ouvrir le panier">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span>Panier</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Le rituel beauté Pépites</span>
+        <h1>Une peau nette, tout en douceur.</h1>
+        <p>Découvrez notre aspirateur de points noirs : un geste beauté simple, à la maison. Profitez de -20 % chaque vendredi.</p>
+        <button class="hero-button" id="heroShop">Découvrir l’offre</button>
+        <span class="hero-note">Prix du vendredi : 2 800 FCFA au lieu de 3 500 FCFA</span>
+      </div>
+      <div class="hero-product-visual">
+        <img src="assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
+        <span class="hero-edition">SÉLECTION BEAUTÉ · PÉPITES</span>
+        <span class="hero-discount">−20 %<small>CHAQUE VENDREDI</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="friday-offer" aria-label="Offre du vendredi">
+    <div class="friday-offer-copy">
+      <span class="eyebrow">Offre chaque vendredi</span>
+      <h2 id="offerTitle">-20 % sur l’aspirateur de points noirs</h2>
+      <p id="offerMessage">Le prix réduit s’applique chaque vendredi. Prochaine offre dans :</p>
+    </div>
+    <div class="countdown" id="fridayCountdown" role="timer" aria-label="Compte à rebours avant l’offre du vendredi">
+      <div><strong id="countdownDays">00</strong><span>jours</span></div>
+      <div><strong id="countdownHours">00</strong><span>heures</span></div>
+      <div><strong id="countdownMinutes">00</strong><span>minutes</span></div>
+      <div><strong id="countdownSeconds">00</strong><span>secondes</span></div>
+    </div>
+  </section>
+
+  <main id="boutique">
+    <div class="shop-heading">
+      <div>
+        <span class="eyebrow">Nos essentiels</span>
+        <h2>La sélection Pépites</h2>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="Rechercher un objet, une marque…" aria-label="Rechercher">
+      </div>
+      <select id="sortSelect" aria-label="Trier les produits">
+        <option value="featured">À la une</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="name">Nom A-Z</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#" aria-label="Pépites Market accueil">
+      <span class="brand-mark">🌶️</span>
+      Pépites Market
+    </a>
+    <p>Les belles trouvailles commencent ici.</p>
+    <a class="footer-whatsapp" href="https://wa.me/2290158243324" target="_blank" rel="noopener noreferrer">WhatsApp · 01 58 24 33 24 · Cotonou</a>
+    <button class="footer-link" id="openTerms">Conditions du site</button>
+    <span class="footer-note">© 2026 Pépites Market</span>
+  </footer>
+
+  <dialog class="terms-dialog" id="termsDialog" aria-labelledby="termsTitle">
+    <div class="terms-header">
+      <div>
+        <span class="eyebrow">Informations boutique</span>
+        <h2 id="termsTitle">Conditions du site</h2>
+      </div>
+      <button class="close-button" id="closeTerms" aria-label="Fermer les conditions">×</button>
+    </div>
+    <div class="terms-content">
+      <p class="terms-notice"><strong>Version de préparation :</strong> ces conditions sont un modèle à personnaliser avant toute ouverture de la boutique. Les informations entre crochets doivent être complétées et les modalités réelles de vente confirmées.</p>
+      <h3>Produits et commandes</h3>
+      <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
+      <h3>Prix, paiement et livraison</h3>
+      <p>Les prix, moyens de paiement, zones, frais et délais de livraison devront être précisés avant l’ouverture des ventes. Les informations provisoires affichées sur le site ne constituent pas une offre de vente.</p>
+      <h3>Retours et rétractation</h3>
+      <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
+      <h3>Données personnelles</h3>
+      <p>Avant de collecter des données ou d’activer des services tiers, une politique de confidentialité devra expliquer les données utilisées, leur finalité, leur durée de conservation et les moyens d’exercer ses droits.</p>
+      <h3>À compléter avant le lancement</h3>
+      <ul>
+        <li>Prix, paiement, livraison et procédure de commande</li>
+        <li>Retours, garanties et service client</li>
+        <li>Politique de confidentialité et informations légales requises</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <section class="assistant-panel" id="assistantPanel" aria-label="Assistant Pépites" aria-hidden="true">
+    <div class="assistant-header">
+      <div class="assistant-avatar">✦</div>
+      <div><strong>Assistant Pépites</strong><span>Assistant de démonstration</span></div>
+      <button class="close-button" id="closeAssistant" aria-label="Fermer l’assistant">×</button>
+    </div>
+    <div class="assistant-messages" id="assistantMessages" aria-live="polite">
+      <div class="chat-message assistant-message">Bonjour ! Je peux vous renseigner sur cette boutique. Que souhaitez-vous savoir ?</div>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <label class="sr-only" for="assistantInput">Votre message</label>
+      <input id="assistantInput" type="text" placeholder="Écrivez votre message…" autocomplete="off" required>
+      <button type="submit" aria-label="Envoyer le message">➤</button>
+    </form>
+    <p class="assistant-disclaimer">Démo : réponses prédéfinies, à connecter à un service IA pour un véritable assistant.</p>
+  </section>
+  <button class="assistant-toggle" id="openAssistant" aria-label="Ouvrir l’assistant Pépites">
+    <span aria-hidden="true">✦</span><span>Besoin d’aide ?</span>
+  </button>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Panier" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Mon panier</h2>
+      <button class="close-button" id="closeCart" aria-label="Fermer le panier">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="subtotal"><span>Sous-total</span><span id="subtotal">0 FCFA</span></div>
+      <button class="checkout-button" id="checkoutButton" disabled>Valider sur WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const products = [{
+      id: 1,
+      name: "Aspirateur de points noirs",
+      seller: "Pépites Market",
+      category: "Beauté",
+      price: 3500,
+      currency: "XAF",
+      discountPercent: 20,
+      image: "assets/aspirateur-point-noir-achat.png",
+      badge: "Offre du vendredi"
+    }];
+
+    let cart = JSON.parse(localStorage.getItem("pepites-cart") || "{}");
+
+    const formatPrice = (value, currency) => new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0
+    }).format(value);
+    const isFriday = date => date.getDay() === 5;
+    const salePrice = product => Math.round(product.price * (1 - product.discountPercent / 100));
+    const currentPrice = product => isFriday(new Date()) ? salePrice(product) : product.price;
+    const productGrid = document.getElementById("productGrid");
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      let filtered = products.filter(product =>
+        `${product.name} ${product.seller} ${product.category}`.toLowerCase().includes(query)
+      );
+
+      if (sort === "price-asc") filtered.sort((a, b) => currentPrice(a) - currentPrice(b));
+      if (sort === "price-desc") filtered.sort((a, b) => currentPrice(b) - currentPrice(a));
+      if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      productGrid.innerHTML = filtered.map(product => {
+        const discounted = isFriday(new Date()) && product.discountPercent;
+        return `
+        <article class="product-card${discounted ? " on-sale" : ""}">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <span class="badge">${discounted ? `-${product.discountPercent} %` : product.badge}</span>
+            <button class="favorite" aria-label="Ajouter ${product.name} aux favoris" data-favorite="${product.id}">♥</button>
+          </div>
+          <div class="product-info">
+            <span class="product-meta">${product.category}</span>
+            <h3>${product.name}</h3>
+            <p class="seller">${product.seller}</p>
+            <div class="product-footer">
+              <div class="price-group">
+                <span class="price">${formatPrice(discounted ? salePrice(product) : product.price, product.currency)}</span>
+                ${discounted
+                  ? `<del class="original-price">${formatPrice(product.price, product.currency)}</del>`
+                  : `<span class="friday-price-note">-20 % chaque vendredi</span>`}
+              </div>
+              <div class="product-actions">
+                <div class="product-quantity" aria-label="Quantité de ${product.name}">
+                  <button type="button" data-quantity-step="${product.id}" data-step="-1" aria-label="Diminuer la quantité">−</button>
+                  <span data-product-quantity="${product.id}" aria-live="polite">1</span>
+                  <button type="button" data-quantity-step="${product.id}" data-step="1" aria-label="Augmenter la quantité">+</button>
+                </div>
+                <button class="add-button" aria-label="Ajouter ${product.name} au panier" data-add="${product.id}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+              <button class="whatsapp-order-button" type="button" data-whatsapp-order="${product.id}">Commander sur WhatsApp</button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("") || `<div class="empty-state" style="display:block"><strong>Aucun produit trouvé</strong><br><span>Essayez une autre recherche.</span></div>`;
+    }
+
+    function saveCart() {
+      localStorage.setItem("pepites-cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function openWhatsApp(message) {
+      window.open(`https://wa.me/2290158243324?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart).map(([id, quantity]) => ({
+        product: products.find(item => item.id === Number(id)),
+        quantity
+      })).filter(item => item.product);
+
+      const count = entries.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("subtotal").textContent = formatPrice(subtotal, "XAF");
+      document.getElementById("checkoutButton").disabled = count === 0;
+
+      const cartItems = document.getElementById("cartItems");
+      cartItems.innerHTML = entries.length ? entries.map(({ product, quantity }) => `
+        <div class="cart-item">
+          <img src="${product.image}" alt="${product.name}">
+          <div>
+            <h4>${product.name}</h4>
+            <span class="cart-item-price">${formatPrice(currentPrice(product), product.currency)}
+              ${isFriday(new Date()) && product.discountPercent
+                ? `<del class="original-price">${formatPrice(product.price, product.currency)}</del>`
+                : ""}
+            </span>
+            <div class="quantity">
+              <button data-decrease="${product.id}" aria-label="Diminuer la quantité">−</button>
+              <span>${quantity}</span>
+              <button data-increase="${product.id}" aria-label="Augmenter la quantité">+</button>
+            </div>
+          </div>
+          <button class="remove-button" data-remove="${product.id}" aria-label="Retirer ${product.name}">×</button>
+        </div>
+      `).join("") : `<div class="cart-empty"><div>🧺</div><strong>Votre panier est vide</strong><br><span>Ajoutez-y quelques pépites.</span></div>`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("cartDrawer").setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+
+    productGrid.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      const favorite = event.target.closest("[data-favorite]");
+      const quantityStep = event.target.closest("[data-quantity-step]");
+      const whatsappOrder = event.target.closest("[data-whatsapp-order]");
+      if (quantityStep) {
+        const quantity = productGrid.querySelector(`[data-product-quantity="${quantityStep.dataset.quantityStep}"]`);
+        quantity.textContent = Math.max(1, Number(quantity.textContent) + Number(quantityStep.dataset.step));
+      }
+      if (whatsappOrder) {
+        const id = Number(whatsappOrder.dataset.whatsappOrder);
+        const product = products.find(item => item.id === id);
+        const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
+        const total = currentPrice(product) * quantity;
+        const message = [
+          "Bonjour Pépites Market, je souhaite commander :",
+          `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
+          `Total : ${formatPrice(total, product.currency)}`,
+          "",
+          "Nom :",
+          "Adresse de livraison à Cotonou :"
+        ].join("\n");
+        openWhatsApp(message);
+      }
+      if (addButton) {
+        const id = addButton.dataset.add;
+        const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
+        cart[id] = (cart[id] || 0) + quantity;
+        saveCart();
+        const product = products.find(item => item.id === Number(id));
+        showToast(`${quantity} × ${product.name} ajouté(s) au panier`);
+      }
+      if (favorite) {
+        favorite.classList.toggle("active");
+      }
+    });
+
+    document.getElementById("cartItems").addEventListener("click", event => {
+      const increase = event.target.closest("[data-increase]");
+      const decrease = event.target.closest("[data-decrease]");
+      const remove = event.target.closest("[data-remove]");
+      if (increase) cart[increase.dataset.increase] = (cart[increase.dataset.increase] || 0) + 1;
+      if (decrease) {
+        const id = decrease.dataset.decrease;
+        cart[id] -= 1;
+        if (cart[id] <= 0) delete cart[id];
+      }
+      if (remove) delete cart[remove.dataset.remove];
+      if (increase || decrease || remove) saveCart();
+    });
+
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+    document.getElementById("heroShop").addEventListener("click", () => document.getElementById("boutique").scrollIntoView());
+    document.getElementById("focusSearch").addEventListener("click", () => {
+      document.getElementById("boutique").scrollIntoView();
+      setTimeout(() => document.getElementById("searchInput").focus(), 300);
+    });
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      const entries = Object.entries(cart).map(([id, quantity]) => ({
+        product: products.find(item => item.id === Number(id)),
+        quantity
+      })).filter(item => item.product);
+      if (!entries.length) return;
+
+      const total = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
+      const orderLines = entries.map(({ product, quantity }) =>
+        `• ${product.name} × ${quantity} — ${formatPrice(currentPrice(product) * quantity, product.currency)}`
+      );
+      const message = [
+        "Bonjour Pépites Market, je souhaite valider cette commande :",
+        ...orderLines,
+        `Total : ${formatPrice(total, "XAF")}`,
+        "",
+        "Nom :",
+        "Adresse de livraison à Cotonou :"
+      ].join("\n");
+      openWhatsApp(message);
+    });
+    const termsDialog = document.getElementById("termsDialog");
+    document.getElementById("openTerms").addEventListener("click", () => termsDialog.showModal());
+    document.getElementById("closeTerms").addEventListener("click", () => termsDialog.close());
+    termsDialog.addEventListener("click", event => {
+      if (event.target === termsDialog) termsDialog.close();
+    });
+
+    const assistantPanel = document.getElementById("assistantPanel");
+    const assistantInput = document.getElementById("assistantInput");
+    const assistantMessages = document.getElementById("assistantMessages");
+
+    function setAssistantOpen(isOpen) {
+      assistantPanel.classList.toggle("open", isOpen);
+      assistantPanel.setAttribute("aria-hidden", String(!isOpen));
+      if (isOpen) assistantInput.focus();
+    }
+
+    function addChatMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = `chat-message ${sender}-message`;
+      message.textContent = text;
+      assistantMessages.appendChild(message);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function getAssistantReply(message) {
+      const text = message.toLowerCase();
+      if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
+        return "Découvrez notre aspirateur de points noirs à 3 500 FCFA. Chaque vendredi, profitez de 20 % de réduction, soit 2 800 FCFA.";
+      }
+      if (text.includes("prix") || text.includes("vendredi") || text.includes("promotion") || text.includes("black friday")) {
+        return "L’aspirateur de points noirs est à 3 500 FCFA. Le prix promo de 2 800 FCFA s’applique chaque vendredi (-20 %).";
+      }
+      if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
+        return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
+      }
+      if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
+        return "Les modalités de livraison et de retour restent à définir. Consultez les conditions du site, qui sont encore en préparation.";
+      }
+      if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
+        return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
+      }
+      return "Je peux vous renseigner sur le produit, son prix, la commande WhatsApp et les conditions du site. Vous pouvez aussi nous écrire au 01 58 24 33 24.";
+    }
+
+    document.getElementById("openAssistant").addEventListener("click", () => setAssistantOpen(true));
+    document.getElementById("closeAssistant").addEventListener("click", () => setAssistantOpen(false));
+    document.getElementById("assistantForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const message = assistantInput.value.trim();
+      if (!message) return;
+      addChatMessage(message, "user");
+      assistantInput.value = "";
+      window.setTimeout(() => addChatMessage(getAssistantReply(message), "assistant"), 350);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCart();
+    });
+
+    let previousSaleDay = isFriday(new Date());
+    function updateFridayCountdown() {
+      const now = new Date();
+      const target = new Date(now);
+      const daysUntilTarget = now.getDay() === 5 ? 1 : (5 - now.getDay() + 7) % 7;
+      target.setDate(now.getDate() + daysUntilTarget);
+      target.setHours(0, 0, 0, 0);
+      const remaining = Math.max(0, target - now);
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("countdownDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("countdownHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("countdownMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("countdownSeconds").textContent = String(seconds).padStart(2, "0");
+      document.getElementById("offerMessage").textContent = isFriday(now)
+        ? "L’offre est active aujourd’hui et se termine dans :"
+        : "Le prix réduit s’applique chaque vendredi. Prochaine offre dans :";
+
+      const saleDay = isFriday(now);
+      if (saleDay !== previousSaleDay) {
+        previousSaleDay = saleDay;
+        renderProducts();
+        renderCart();
+      }
+    }
+
+    updateFridayCountdown();
+    window.setInterval(updateFridayCountdown, 1000);
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
