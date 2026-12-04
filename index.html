@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pépites Market - Nos pépites du quotidien</title>
   <meta name="description" content="Découvrez des accessoires, objets utiles et nouveautés technologiques.">
-  <link rel="icon" type="image/png" href="./aspirateur-point-noir.png">
+  <link rel="icon" type="image/png" href="./assets/aspirateur-point-noir.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Offre du vendredi · -20 % sur notre aspirateur de points noirs</div>
+  <div class="announcement">Livraison gratuite à Cotonou</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -38,29 +38,14 @@
       <div class="hero-copy">
         <span class="eyebrow">Le rituel beauté Pépites</span>
         <h1>Une peau nette, tout en douceur.</h1>
-        <p>Découvrez notre aspirateur de points noirs : un geste beauté simple, à la maison. Profitez de -20 % chaque vendredi.</p>
-        <button class="hero-button" id="heroShop">Découvrir l’offre</button>
-        <span class="hero-note">Prix du vendredi : 2 800 FCFA au lieu de 3 500 FCFA</span>
+        <p>Découvrez notre aspirateur de points noirs : un geste beauté simple, à la maison.</p>
+        <button class="hero-button" id="heroShop">Découvrir le produit</button>
+        <span class="hero-note"><strong>Livraison gratuite</strong> · 5 000 FCFA</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
+        <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
         <span class="hero-edition">SÉLECTION BEAUTÉ · PÉPITES</span>
-        <span class="hero-discount">−20 %<small>CHAQUE VENDREDI</small></span>
       </div>
-    </div>
-  </section>
-
-  <section class="friday-offer" aria-label="Offre du vendredi">
-    <div class="friday-offer-copy">
-      <span class="eyebrow">Offre chaque vendredi</span>
-      <h2 id="offerTitle">-20 % sur l’aspirateur de points noirs</h2>
-      <p id="offerMessage">Le prix réduit s’applique chaque vendredi. Prochaine offre dans :</p>
-    </div>
-    <div class="countdown" id="fridayCountdown" role="timer" aria-label="Compte à rebours avant l’offre du vendredi">
-      <div><strong id="countdownDays">00</strong><span>jours</span></div>
-      <div><strong id="countdownHours">00</strong><span>heures</span></div>
-      <div><strong id="countdownMinutes">00</strong><span>minutes</span></div>
-      <div><strong id="countdownSeconds">00</strong><span>secondes</span></div>
     </div>
   </section>
 
@@ -94,8 +79,7 @@
       Pépites Market
     </a>
     <p>Les belles trouvailles commencent ici.</p>
-    <a class="footer-whatsapp" href="https://wa.me/2290158243324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
-    <a class="footer-group-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2">Rejoindre notre groupe WhatsApp</a>
+    <a class="footer-whatsapp" href="https://api.whatsapp.com/send?phone=2290158243324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
     <button class="footer-link" id="openTerms">Conditions du site</button>
     <span class="footer-note">© 2026 Pépites Market</span>
   </footer>
@@ -113,7 +97,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>Les prix, moyens de paiement, zones, frais et délais de livraison devront être précisés avant l’ouverture des ventes. Les informations provisoires affichées sur le site ne constituent pas une offre de vente.</p>
+      <p>Livraison gratuite à Cotonou. Les prix, moyens de paiement, zones hors Cotonou, délais de livraison et éventuels frais complémentaires devront être confirmés avant l’ouverture des ventes.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -168,11 +152,9 @@
       name: "Aspirateur de points noirs",
       seller: "Pépites Market",
       category: "Beauté",
-      price: 3500,
+      price: 5000,
       currency: "XOF",
-      discountPercent: 20,
-      image: "./aspirateur-point-noir-achat.png",
-      badge: "Offre du vendredi"
+      image: "./assets/aspirateur-point-noir-achat.png"
     }];
 
     let cart = JSON.parse(localStorage.getItem("pepites-cart") || "{}");
@@ -182,9 +164,6 @@
       currency,
       maximumFractionDigits: 0
     }).format(value);
-    const isFriday = date => date.getDay() === 5;
-    const salePrice = product => Math.round(product.price * (1 - product.discountPercent / 100));
-    const currentPrice = product => isFriday(new Date()) ? salePrice(product) : product.price;
     const productGrid = document.getElementById("productGrid");
 
     function renderProducts() {
@@ -194,29 +173,25 @@
         `${product.name} ${product.seller} ${product.category}`.toLowerCase().includes(query)
       );
 
-      if (sort === "price-asc") filtered.sort((a, b) => currentPrice(a) - currentPrice(b));
-      if (sort === "price-desc") filtered.sort((a, b) => currentPrice(b) - currentPrice(a));
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
       if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
 
       productGrid.innerHTML = filtered.map(product => {
-        const discounted = isFriday(new Date()) && product.discountPercent;
         return `
-        <article class="product-card${discounted ? " on-sale" : ""}">
+        <article class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}" loading="lazy">
-            <span class="badge">${discounted ? `-${product.discountPercent} %` : product.badge}</span>
             <button class="favorite" aria-label="Ajouter ${product.name} aux favoris" data-favorite="${product.id}">♥</button>
           </div>
           <div class="product-info">
             <span class="product-meta">${product.category}</span>
             <h3>${product.name}</h3>
             <p class="seller">${product.seller}</p>
+            <p class="shipping-note">Livraison gratuite</p>
             <div class="product-footer">
               <div class="price-group">
-                <span class="price">${formatPrice(discounted ? salePrice(product) : product.price, product.currency)}</span>
-                ${discounted
-                  ? `<del class="original-price">${formatPrice(product.price, product.currency)}</del>`
-                  : `<span class="friday-price-note">-20 % chaque vendredi</span>`}
+                <span class="price">${formatPrice(product.price, product.currency)}</span>
               </div>
               <div class="product-actions">
                 <div class="product-quantity" aria-label="Quantité de ${product.name}">
@@ -242,7 +217,7 @@
     }
 
     function openWhatsApp(message) {
-      window.location.assign(`https://wa.me/2290158243324?text=${encodeURIComponent(message)}`);
+      window.location.assign(`https://api.whatsapp.com/send?phone=2290158243324&text=${encodeURIComponent(message)}`);
     }
 
     function renderCart() {
@@ -252,7 +227,7 @@
       })).filter(item => item.product);
 
       const count = entries.reduce((sum, item) => sum + item.quantity, 0);
-      const subtotal = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
       document.getElementById("cartCount").textContent = count;
       document.getElementById("subtotal").textContent = formatPrice(subtotal, "XOF");
       document.getElementById("checkoutButton").disabled = count === 0;
@@ -263,11 +238,7 @@
           <img src="${product.image}" alt="${product.name}">
           <div>
             <h4>${product.name}</h4>
-            <span class="cart-item-price">${formatPrice(currentPrice(product), product.currency)}
-              ${isFriday(new Date()) && product.discountPercent
-                ? `<del class="original-price">${formatPrice(product.price, product.currency)}</del>`
-                : ""}
-            </span>
+            <span class="cart-item-price">${formatPrice(product.price, product.currency)}</span>
             <div class="quantity">
               <button data-decrease="${product.id}" aria-label="Diminuer la quantité">−</button>
               <span>${quantity}</span>
@@ -315,11 +286,12 @@
         const id = Number(whatsappOrder.dataset.whatsappOrder);
         const product = products.find(item => item.id === id);
         const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
-        const total = currentPrice(product) * quantity;
+        const total = product.price * quantity;
         const message = [
           "Bonjour Pépites Market, je souhaite commander :",
           `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
           `Total : ${formatPrice(total, product.currency)}`,
+          "Livraison : gratuite",
           "",
           "Nom :",
           "Adresse de livraison à Cotonou :"
@@ -368,14 +340,15 @@
       })).filter(item => item.product);
       if (!entries.length) return;
 
-      const total = entries.reduce((sum, item) => sum + currentPrice(item.product) * item.quantity, 0);
+      const total = entries.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
       const orderLines = entries.map(({ product, quantity }) =>
-        `• ${product.name} × ${quantity} — ${formatPrice(currentPrice(product) * quantity, product.currency)}`
+        `• ${product.name} × ${quantity} — ${formatPrice(product.price * quantity, product.currency)}`
       );
       const message = [
         "Bonjour Pépites Market, je souhaite valider cette commande :",
         ...orderLines,
         `Total : ${formatPrice(total, "XOF")}`,
+        "Livraison : gratuite",
         "",
         "Nom :",
         "Adresse de livraison à Cotonou :"
@@ -410,16 +383,16 @@
     function getAssistantReply(message) {
       const text = message.toLowerCase();
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Découvrez notre aspirateur de points noirs à 3 500 FCFA. Chaque vendredi, profitez de 20 % de réduction, soit 2 800 FCFA.";
+        return "Découvrez notre aspirateur de points noirs à 5 000 FCFA. La livraison est gratuite à Cotonou.";
       }
-      if (text.includes("prix") || text.includes("vendredi") || text.includes("promotion") || text.includes("black friday")) {
-        return "L’aspirateur de points noirs est à 3 500 FCFA. Le prix promo de 2 800 FCFA s’applique chaque vendredi (-20 %).";
+      if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
+        return "L’aspirateur de points noirs est à 5 000 FCFA. La livraison est gratuite à Cotonou.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "Les modalités de livraison et de retour restent à définir. Consultez les conditions du site, qui sont encore en préparation.";
+        return "La livraison est gratuite. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
@@ -441,38 +414,6 @@
       if (event.key === "Escape") closeCart();
     });
 
-    let previousSaleDay = isFriday(new Date());
-    function updateFridayCountdown() {
-      const now = new Date();
-      const target = new Date(now);
-      const daysUntilTarget = now.getDay() === 5 ? 1 : (5 - now.getDay() + 7) % 7;
-      target.setDate(now.getDate() + daysUntilTarget);
-      target.setHours(0, 0, 0, 0);
-      const remaining = Math.max(0, target - now);
-      const totalSeconds = Math.floor(remaining / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      document.getElementById("countdownDays").textContent = String(days).padStart(2, "0");
-      document.getElementById("countdownHours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("countdownMinutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("countdownSeconds").textContent = String(seconds).padStart(2, "0");
-      document.getElementById("offerMessage").textContent = isFriday(now)
-        ? "L’offre est active aujourd’hui et se termine dans :"
-        : "Le prix réduit s’applique chaque vendredi. Prochaine offre dans :";
-
-      const saleDay = isFriday(now);
-      if (saleDay !== previousSaleDay) {
-        previousSaleDay = saleDay;
-        renderProducts();
-        renderCart();
-      }
-    }
-
-    updateFridayCountdown();
-    window.setInterval(updateFridayCountdown, 1000);
     renderProducts();
     renderCart();
   </script>
