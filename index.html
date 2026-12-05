@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Livraison gratuite à Cotonou · 1 000 FCFA hors Cotonou</div>
+  <div class="announcement">Livraison à Cotonou : 1 000 FCFA · Hors Cotonou : tarif supérieur à négocier</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -19,6 +19,7 @@
       <div class="nav-links">
         <a href="#boutique">La boutique</a>
         <a href="#boutique">Découvrir</a>
+        <a href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Groupe WhatsApp</a>
       </div>
       <div class="nav-actions">
         <button class="icon-button" aria-label="Rechercher" id="focusSearch">
@@ -40,7 +41,7 @@
         <h1>Une peau nette, tout en douceur.</h1>
         <p>Découvrez notre aspirateur de points noirs : un geste beauté simple, à la maison.</p>
         <button class="hero-button" id="heroShop">Découvrir le produit</button>
-        <span class="hero-note"><strong>Livraison gratuite à Cotonou</strong><br>1 000 FCFA hors Cotonou · Produit : 5 000 FCFA</span>
+        <span class="hero-note"><strong>Livraison à Cotonou : 1 000 FCFA</strong><br>Hors Cotonou : tarif supérieur à négocier · Produit : 3 500 FCFA</span>
       </div>
       <div class="hero-product-visual">
         <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
@@ -79,6 +80,7 @@
       Pépites Market
     </a>
     <p>Les belles trouvailles commencent ici.</p>
+    <a class="footer-group-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Rejoindre le groupe WhatsApp</a>
     <a class="footer-whatsapp" href="https://api.whatsapp.com/send?phone=2290158243324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
     <button class="footer-link" id="openTerms">Conditions du site</button>
     <span class="footer-note">© 2026 Pépites Market</span>
@@ -97,7 +99,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison est gratuite à Cotonou et coûte 1 000 FCFA hors Cotonou. Les moyens de paiement et délais de livraison devront être confirmés avant l’ouverture des ventes.</p>
+      <p>La livraison coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif est supérieur et à négocier. Les moyens de paiement et délais de livraison devront être confirmés avant l’ouverture des ventes.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -152,7 +154,7 @@
       name: "Aspirateur de points noirs",
       seller: "Pépites Market",
       category: "Beauté",
-      price: 5000,
+      price: 3500,
       currency: "XOF",
       image: "./assets/aspirateur-point-noir-achat.png"
     }];
@@ -188,7 +190,7 @@
             <span class="product-meta">${product.category}</span>
             <h3>${product.name}</h3>
             <p class="seller">${product.seller}</p>
-            <p class="shipping-note">Livraison gratuite à Cotonou · 1 000 FCFA hors Cotonou</p>
+            <p class="shipping-note">Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier</p>
             <div class="product-footer">
               <div class="price-group">
                 <span class="price">${formatPrice(product.price, product.currency)}</span>
@@ -291,7 +293,7 @@
           "Bonjour Pépites Market, je souhaite commander :",
           `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
           `Total produits : ${formatPrice(total, product.currency)}`,
-          "Livraison : gratuite à Cotonou · 1 000 FCFA hors Cotonou",
+          "Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier",
           "",
           "Nom :",
           "Adresse et ville de livraison :"
@@ -348,7 +350,7 @@
         "Bonjour Pépites Market, je souhaite valider cette commande :",
         ...orderLines,
         `Total produits : ${formatPrice(total, "XOF")}`,
-        "Livraison : gratuite à Cotonou · 1 000 FCFA hors Cotonou",
+        "Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier",
         "",
         "Nom :",
         "Adresse et ville de livraison :"
@@ -383,16 +385,16 @@
     function getAssistantReply(message) {
       const text = message.toLowerCase();
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Découvrez notre aspirateur de points noirs à 5 000 FCFA. La livraison est gratuite à Cotonou et coûte 1 000 FCFA hors Cotonou.";
+        return "Découvrez notre aspirateur de points noirs à 3 500 FCFA. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "L’aspirateur de points noirs est à 5 000 FCFA. La livraison est gratuite à Cotonou et coûte 1 000 FCFA hors Cotonou.";
+        return "L’aspirateur de points noirs est à 3 500 FCFA. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison est gratuite à Cotonou et coûte 1 000 FCFA hors Cotonou. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
+        return "La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
@@ -418,4 +420,4 @@
     renderCart();
   </script>
 </body>
-</html>
+</html>P
