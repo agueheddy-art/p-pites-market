@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Livraison à Cotonou : 1 000 FCFA · Hors Cotonou : tarif supérieur à négocier</div>
+  <div class="announcement">Table : livraison gratuite partout à Cotonou · Aspirateur : 1 000 FCFA à Cotonou · Aspirateur hors Cotonou : tarif supérieur à négocier</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -39,12 +39,12 @@
       <div class="hero-copy">
         <span class="eyebrow">Le rituel beauté Pépites</span>
         <h1>Une peau nette, tout en douceur.</h1>
-        <p>Découvrez notre aspirateur de points noirs : un geste beauté simple, à la maison.</p>
+        <p>Découvrez notre aspirateur de soin du visage : un geste beauté simple, à la maison.</p>
         <button class="hero-button" id="heroShop">Découvrir le produit</button>
         <span class="hero-note"><strong>Livraison à Cotonou : 1 000 FCFA</strong><br>Hors Cotonou : tarif supérieur à négocier · Produit : 3 500 FCFA</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de points noirs">
+        <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de soin du visage">
         <span class="hero-edition">SÉLECTION BEAUTÉ · PÉPITES</span>
       </div>
     </div>
@@ -99,7 +99,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif est supérieur et à négocier. Les moyens de paiement et délais de livraison devront être confirmés avant l’ouverture des ventes.</p>
+      <p>La livraison de la table est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif de livraison de l’aspirateur est supérieur et à négocier. Les moyens de paiement et délais de livraison devront être confirmés avant l’ouverture des ventes.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -151,12 +151,33 @@
   <script>
     const products = [{
       id: 1,
-      name: "Aspirateur de points noirs",
+      name: "Aspirateur de soin du visage",
       seller: "Pépites Market",
       category: "Beauté",
       price: 3500,
       currency: "XOF",
-      image: "./assets/aspirateur-point-noir-achat.png"
+      image: "./assets/aspirateur-point-noir-achat.png",
+      deliveryNote: "1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier",
+      benefits: [
+        "Aide à aspirer les points noirs et les impuretés de la peau",
+        "Contribue à retirer l'excès de sébum pour une peau plus nette",
+        "Un soin du visage pratique à réaliser chez soi"
+      ]
+    }, {
+      id: 2,
+      name: "Table roulante réglable multi-usage",
+      seller: "Pépites Market",
+      category: "Maison & bureau",
+      price: 22000,
+      currency: "XOF",
+      image: "./assets/table-lit-roulante-reglable.jpg",
+      deliveryNote: "gratuite partout à Cotonou",
+      benefits: [
+        "Hauteur réglable selon vos besoins",
+        "Roulettes pour la déplacer facilement",
+        "Plateau supérieur et niveaux de rangement",
+        "Pratique près du canapé ou d'un fauteuil : travail, lecture ou repas"
+      ]
     }];
 
     let cart = JSON.parse(localStorage.getItem("pepites-cart") || "{}");
@@ -172,9 +193,10 @@
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const sort = document.getElementById("sortSelect").value;
       let filtered = products.filter(product =>
-        `${product.name} ${product.seller} ${product.category}`.toLowerCase().includes(query)
+        `${product.name} ${product.seller} ${product.category} ${(product.benefits || []).join(" ")}`.toLowerCase().includes(query)
       );
 
+      if (sort === "featured") filtered.sort((a, b) => b.id - a.id);
       if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
       if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
@@ -190,7 +212,8 @@
             <span class="product-meta">${product.category}</span>
             <h3>${product.name}</h3>
             <p class="seller">${product.seller}</p>
-            <p class="shipping-note">Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier</p>
+            ${product.benefits ? `<ul class="product-benefits">${product.benefits.map(benefit => `<li>${benefit}</li>`).join("")}</ul>` : ""}
+            <p class="shipping-note">Livraison ${product.deliveryNote}</p>
             <div class="product-footer">
               <div class="price-group">
                 <span class="price">${formatPrice(product.price, product.currency)}</span>
@@ -293,7 +316,7 @@
           "Bonjour Pépites Market, je souhaite commander :",
           `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
           `Total produits : ${formatPrice(total, product.currency)}`,
-          "Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier",
+          `Livraison ${product.deliveryNote}`,
           "",
           "Nom :",
           "Adresse et ville de livraison :"
@@ -346,11 +369,13 @@
       const orderLines = entries.map(({ product, quantity }) =>
         `• ${product.name} × ${quantity} — ${formatPrice(product.price * quantity, product.currency)}`
       );
+      const deliveryNotes = [...new Set(entries.map(({ product }) => product.deliveryNote))]
+        .map(note => `Livraison ${note}`);
       const message = [
         "Bonjour Pépites Market, je souhaite valider cette commande :",
         ...orderLines,
         `Total produits : ${formatPrice(total, "XOF")}`,
-        "Livraison : 1 000 FCFA à Cotonou · Hors Cotonou : tarif supérieur à négocier",
+        ...deliveryNotes,
         "",
         "Nom :",
         "Adresse et ville de livraison :"
@@ -384,17 +409,23 @@
 
     function getAssistantReply(message) {
       const text = message.toLowerCase();
+      if (text.includes("table") || text.includes("roulante") || text.includes("bureau")) {
+        return "La table roulante réglable multi-usage est à 22 000 FCFA. Elle est réglable en hauteur, se déplace grâce à ses roulettes et offre plusieurs niveaux de rangement. Pratique près du canapé ou d'un fauteuil pour travailler, lire ou prendre un repas. Livraison gratuite partout à Cotonou.";
+      }
+      if (text.includes("aspirateur") || text.includes("visage") || text.includes("points noirs")) {
+        return "L’aspirateur de soin du visage est à 3 500 FCFA. Il aide à aspirer les points noirs, les impuretés et l’excès de sébum pour un soin du visage à la maison.";
+      }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Découvrez notre aspirateur de points noirs à 3 500 FCFA. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier.";
+        return "Nous proposons un aspirateur de soin du visage à 3 500 FCFA et une table roulante réglable multi-usage à 22 000 FCFA. La livraison de la table est gratuite partout à Cotonou ; celle de l'aspirateur coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "L’aspirateur de points noirs est à 3 500 FCFA. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier.";
+        return "L’aspirateur de soin du visage est à 3 500 FCFA et la table roulante réglable multi-usage à 22 000 FCFA. La livraison de la table est gratuite partout à Cotonou ; celle de l'aspirateur coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est supérieur et à négocier. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
+        return "La livraison de la table roulante est gratuite partout à Cotonou ; celle de l'aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";

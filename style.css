@@ -383,6 +383,14 @@
       font-size: 13px;
       line-height: 1.35;
     }
+    .product-benefits {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .product-benefits li + li { margin-top: 3px; }
     .shipping-note {
       margin: 0 0 12px;
       color: #188a55;
