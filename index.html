@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Table : livraison gratuite partout à Cotonou · Aspirateur : 1 000 FCFA à Cotonou · Aspirateur hors Cotonou : tarif supérieur à négocier</div>
+  <div class="announcement">Console R36S : 18 000 FCFA · Table : livraison gratuite partout à Cotonou · Aspirateur : 1 000 FCFA à Cotonou · Aspirateur hors Cotonou : tarif supérieur à négocier</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -37,15 +37,14 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Le rituel beauté Pépites</span>
-        <h1>Une peau nette, tout en douceur.</h1>
-        <p>Découvrez notre aspirateur de soin du visage : un geste beauté simple, à la maison.</p>
-        <button class="hero-button" id="heroShop">Découvrir le produit</button>
-        <span class="hero-note"><strong>Livraison à Cotonou : 1 000 FCFA</strong><br>Hors Cotonou : tarif supérieur à négocier · Produit : 3 500 FCFA</span>
+        <span class="eyebrow">Sélection gaming · Pépites</span>
+        <h1>Le jeu rétro, partout avec vous.</h1>
+        <p>Découvrez la console portable R36S : un format compact, un écran couleur et des commandes complètes pour vos sessions de jeu.</p>
+        <button class="hero-button" id="heroShop">Découvrir la R36S</button>
+        <span class="hero-note"><strong>Console R36S : 18 000 FCFA</strong><br>Frais et zone de livraison à confirmer</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/aspirateur-point-noir-pub.png" alt="Publicité : femme souriante présentant un aspirateur de soin du visage">
-        <span class="hero-edition">SÉLECTION BEAUTÉ · PÉPITES</span>
+        <img src="./assets/console-r36s.jpg" alt="Console de jeux portable R36S bleue présentée en main">
       </div>
     </div>
   </section>
@@ -99,7 +98,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison de la table est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif de livraison de l’aspirateur est supérieur et à négocier. Les moyens de paiement et délais de livraison devront être confirmés avant l’ouverture des ventes.</p>
+      <p>La livraison de la table est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif de livraison de l’aspirateur est supérieur et à négocier. Les frais et zones de livraison de la console R36S, ainsi que les moyens de paiement et délais, devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -177,6 +176,22 @@
         "Roulettes pour la déplacer facilement",
         "Plateau supérieur et niveaux de rangement",
         "Pratique près du canapé ou d'un fauteuil : travail, lecture ou repas"
+      ]
+    }, {
+      id: 3,
+      name: "Console de jeux portable R36S",
+      seller: "Pépites Market",
+      category: "Jeux & loisirs",
+      price: 18000,
+      currency: "XOF",
+      image: "./assets/console-r36s.jpg",
+      deliveryNote: "à confirmer avec la boutique",
+      benefits: [
+        "Plus de 20 000 jeux rétro préchargés : PlayStation, Nintendo, Game Boy et bien plus",
+        "Affichage 4K sur écran compatible",
+        "Format portable avec écran couleur",
+        "Commandes complètes et deux sticks analogiques",
+        "Coque bleue translucide"
       ]
     }];
 
@@ -409,6 +424,9 @@
 
     function getAssistantReply(message) {
       const text = message.toLowerCase();
+      if (text.includes("r36s") || text.includes("console") || text.includes("jeu rétro")) {
+        return "La console de jeux portable R36S est à 18 000 FCFA. Elle propose plus de 20 000 jeux rétro préchargés (PlayStation, Nintendo, Game Boy et plus), un affichage 4K sur écran compatible, un écran couleur et deux sticks analogiques. Les frais et zones de livraison sont à confirmer avec la boutique.";
+      }
       if (text.includes("table") || text.includes("roulante") || text.includes("bureau")) {
         return "La table roulante réglable multi-usage est à 22 000 FCFA. Elle est réglable en hauteur, se déplace grâce à ses roulettes et offre plusieurs niveaux de rangement. Pratique près du canapé ou d'un fauteuil pour travailler, lire ou prendre un repas. Livraison gratuite partout à Cotonou.";
       }
@@ -416,16 +434,16 @@
         return "L’aspirateur de soin du visage est à 3 500 FCFA. Il aide à aspirer les points noirs, les impuretés et l’excès de sébum pour un soin du visage à la maison.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons un aspirateur de soin du visage à 3 500 FCFA et une table roulante réglable multi-usage à 22 000 FCFA. La livraison de la table est gratuite partout à Cotonou ; celle de l'aspirateur coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier.";
+        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA et une table roulante réglable multi-usage à 22 000 FCFA. Les frais de livraison de la console sont à confirmer ; la livraison de la table est gratuite partout à Cotonou et celle de l'aspirateur coûte 1 000 FCFA à Cotonou.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "L’aspirateur de soin du visage est à 3 500 FCFA et la table roulante réglable multi-usage à 22 000 FCFA. La livraison de la table est gratuite partout à Cotonou ; celle de l'aspirateur coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier.";
+        return "La console R36S est à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA et la table roulante réglable multi-usage à 22 000 FCFA. Les frais de livraison de la console sont à confirmer ; la table est livrée gratuitement partout à Cotonou.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison de la table roulante est gratuite partout à Cotonou ; celle de l'aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Hors Cotonou, la livraison de l'aspirateur est à négocier. Les modalités de retour restent à confirmer. Consultez les conditions du site.";
+        return "La livraison de la table roulante est gratuite partout à Cotonou ; celle de l'aspirateur de soin du visage coûte 1 000 FCFA à Cotonou. Les frais et zones de livraison de la console R36S restent à confirmer. Consultez les conditions du site.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
