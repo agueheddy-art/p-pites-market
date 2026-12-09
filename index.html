@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Console R36S : livraison 1 000 FCFA à Cotonou · Table : livraison gratuite partout à Cotonou · Aspirateur : 1 000 FCFA à Cotonou · Aspirateur hors Cotonou : tarif supérieur à négocier</div>
+  <div class="announcement">Console R36S : livraison 1 000 FCFA à Cotonou · Table : livraison gratuite partout à Cotonou · Coffret homme élégant : 10 000 FCFA · Livraison gratuite à Cotonou · Aspirateur : 1 000 FCFA à Cotonou</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -98,7 +98,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison de la table est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, le tarif de livraison de l’aspirateur est supérieur et à négocier ; celui de la console est à confirmer. Les moyens de paiement et délais devront être confirmés avant commande.</p>
+      <p>La livraison de la table et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs de livraison sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -192,6 +192,21 @@
         "Format portable avec écran couleur",
         "Commandes complètes et deux sticks analogiques",
         "Coque bleue translucide"
+      ]
+    }, {
+      id: 4,
+      name: "Coffret cadeau homme élégant",
+      seller: "Pépites Market",
+      category: "Cadeaux & accessoires",
+      price: 10000,
+      currency: "XOF",
+      image: "./assets/coffret-cadeau-homme-elegant.jpg",
+      deliveryNote: "gratuite à Cotonou",
+      benefits: [
+        "Coffret chic complet prêt à offrir",
+        "Montre, ceinture, parfum, bracelet et portefeuille",
+        "Présentation élégante dans un écrin raffiné",
+        "Deux modèles disponibles : Noir & Argent ou Orange & Or"
       ]
     }];
 
@@ -433,17 +448,20 @@
       if (text.includes("aspirateur") || text.includes("visage") || text.includes("points noirs")) {
         return "L’aspirateur de soin du visage est à 3 500 FCFA. Il aide à aspirer les points noirs, les impuretés et l’excès de sébum pour un soin du visage à la maison.";
       }
+      if (text.includes("coffret") || text.includes("cadeau") || text.includes("homme élégant")) {
+        return "Le coffret cadeau homme élégant est à 10 000 FCFA. Il comprend une montre, une ceinture, un parfum, un bracelet et un portefeuille dans un écrin prêt à offrir. Livraison gratuite à Cotonou.";
+      }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA et une table roulante réglable multi-usage à 22 000 FCFA. La livraison de la console coûte 1 000 FCFA à Cotonou ; celle de la table est gratuite partout à Cotonou et celle de l'aspirateur coûte aussi 1 000 FCFA à Cotonou.";
+        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable multi-usage à 22 000 FCFA et un coffret cadeau homme élégant à 10 000 FCFA. La livraison de la console et de l'aspirateur coûte 1 000 FCFA à Cotonou ; celle de la table et du coffret est gratuite à Cotonou.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "La console R36S est à 18 000 FCFA, livraison 1 000 FCFA à Cotonou ; l’aspirateur de soin du visage est à 3 500 FCFA et la table roulante réglable multi-usage à 22 000 FCFA. La table est livrée gratuitement partout à Cotonou.";
+        return "La console R36S est à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA et le coffret cadeau homme élégant à 10 000 FCFA.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison de la table roulante est gratuite partout à Cotonou ; celle de l'aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, les frais de console sont à confirmer et la livraison de l'aspirateur est à négocier. Consultez les conditions du site.";
+        return "La livraison de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
