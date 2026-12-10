@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Console R36S : livraison 1 000 FCFA à Cotonou · Table : livraison gratuite partout à Cotonou · Coffret homme élégant : 10 000 FCFA · Livraison gratuite à Cotonou · Aspirateur : 1 000 FCFA à Cotonou</div>
+  <div class="announcement">Console R36S : livraison 1 000 FCFA à Cotonou · Table : livraison gratuite partout à Cotonou · Coffret homme élégant : 10 000 FCFA · Aspirateur : 1 000 FCFA à Cotonou · Blanchisseur dentaire : livraison 1 000 FCFA à Cotonou</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -98,7 +98,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison de la table et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs de livraison sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
+      <p>La livraison de la table et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage, de la console R36S et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs de livraison sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -208,6 +208,25 @@
         "Présentation élégante dans un écrin raffiné",
         "Deux modèles disponibles : Noir & Argent ou Orange & Or"
       ]
+    }, {
+      id: 5,
+      name: "Blanchisseur dentaire",
+      seller: "Pépites Market",
+      category: "Beauté & soins",
+      price: 5000,
+      currency: "XOF",
+      image: "./assets/blanchisseur-dentaire.jpg",
+      deliveryNote: "1 000 FCFA à Cotonou · Hors Cotonou : tarif à confirmer",
+      benefits: [
+        "Disponible en paquet ou en sachet",
+        "Paquet de 14 sachets : 5 000 FCFA",
+        "Sachet : 500 FCFA",
+        "Bandes pratiques pour un usage à domicile"
+      ],
+      variants: [
+        { label: "Paquet de 14 sachets", price: 5000 },
+        { label: "Sachet", price: 500 }
+      ]
     }];
 
     let cart = JSON.parse(localStorage.getItem("pepites-cart") || "{}");
@@ -217,6 +236,20 @@
       currency,
       maximumFractionDigits: 0
     }).format(value);
+    function getCartItem(key) {
+      const [id, variantIndex] = String(key).split(":");
+      const product = products.find(item => item.id === Number(id));
+      if (!product) return null;
+      const variant = product.variants && variantIndex !== undefined
+        ? product.variants[Number(variantIndex)]
+        : null;
+      return {
+        product,
+        variant,
+        name: variant ? `${product.name} — ${variant.label}` : product.name,
+        price: variant ? variant.price : product.price
+      };
+    }
     const productGrid = document.getElementById("productGrid");
 
     function renderProducts() {
@@ -246,7 +279,12 @@
             <p class="shipping-note">Livraison ${product.deliveryNote}</p>
             <div class="product-footer">
               <div class="price-group">
-                <span class="price">${formatPrice(product.price, product.currency)}</span>
+                ${product.variants ? `
+                  <select class="variant-select" data-variant="${product.id}" aria-label="Choisir la formule de ${product.name}">
+                    ${product.variants.map((variant, index) => `<option value="${index}">${variant.label}</option>`).join("")}
+                  </select>
+                  <span class="price" data-product-price="${product.id}">${formatPrice(product.variants[0].price, product.currency)}</span>
+                ` : `<span class="price">${formatPrice(product.price, product.currency)}</span>`}
               </div>
               <div class="product-actions">
                 <div class="product-quantity" aria-label="Quantité de ${product.name}">
@@ -276,31 +314,32 @@
     }
 
     function renderCart() {
-      const entries = Object.entries(cart).map(([id, quantity]) => ({
-        product: products.find(item => item.id === Number(id)),
+      const entries = Object.entries(cart).map(([key, quantity]) => ({
+        key,
+        item: getCartItem(key),
         quantity
-      })).filter(item => item.product);
+      })).filter(entry => entry.item);
 
       const count = entries.reduce((sum, item) => sum + item.quantity, 0);
-      const subtotal = entries.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.item.price * item.quantity, 0);
       document.getElementById("cartCount").textContent = count;
       document.getElementById("subtotal").textContent = formatPrice(subtotal, "XOF");
       document.getElementById("checkoutButton").disabled = count === 0;
 
       const cartItems = document.getElementById("cartItems");
-      cartItems.innerHTML = entries.length ? entries.map(({ product, quantity }) => `
+      cartItems.innerHTML = entries.length ? entries.map(({ key, item, quantity }) => `
         <div class="cart-item">
-          <img src="${product.image}" alt="${product.name}">
+          <img src="${item.product.image}" alt="${item.name}">
           <div>
-            <h4>${product.name}</h4>
-            <span class="cart-item-price">${formatPrice(product.price, product.currency)}</span>
+            <h4>${item.name}</h4>
+            <span class="cart-item-price">${formatPrice(item.price, item.product.currency)}</span>
             <div class="quantity">
-              <button data-decrease="${product.id}" aria-label="Diminuer la quantité">−</button>
+              <button data-decrease="${key}" aria-label="Diminuer la quantité">−</button>
               <span>${quantity}</span>
-              <button data-increase="${product.id}" aria-label="Augmenter la quantité">+</button>
+              <button data-increase="${key}" aria-label="Augmenter la quantité">+</button>
             </div>
           </div>
-          <button class="remove-button" data-remove="${product.id}" aria-label="Retirer ${product.name}">×</button>
+          <button class="remove-button" data-remove="${key}" aria-label="Retirer ${item.name}">×</button>
         </div>
       `).join("") : `<div class="cart-empty"><div>🧺</div><strong>Votre panier est vide</strong><br><span>Ajoutez-y quelques pépites.</span></div>`;
     }
@@ -328,6 +367,15 @@
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     document.getElementById("sortSelect").addEventListener("change", renderProducts);
 
+    productGrid.addEventListener("change", event => {
+      const variantSelect = event.target.closest("[data-variant]");
+      if (!variantSelect) return;
+      const product = products.find(item => item.id === Number(variantSelect.dataset.variant));
+      const variant = product.variants[Number(variantSelect.value)];
+      productGrid.querySelector(`[data-product-price="${product.id}"]`).textContent =
+        formatPrice(variant.price, product.currency);
+    });
+
     productGrid.addEventListener("click", event => {
       const addButton = event.target.closest("[data-add]");
       const favorite = event.target.closest("[data-favorite]");
@@ -341,10 +389,15 @@
         const id = Number(whatsappOrder.dataset.whatsappOrder);
         const product = products.find(item => item.id === id);
         const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
-        const total = product.price * quantity;
+        const variantSelect = productGrid.querySelector(`[data-variant="${id}"]`);
+        const variantIndex = variantSelect ? Number(variantSelect.value) : null;
+        const variant = variantIndex !== null && product.variants ? product.variants[variantIndex] : null;
+        const unitPrice = variant ? variant.price : product.price;
+        const displayName = variant ? `${product.name} — ${variant.label}` : product.name;
+        const total = unitPrice * quantity;
         const message = [
           "Bonjour Pépites Market, je souhaite commander :",
-          `• ${product.name} × ${quantity} — ${formatPrice(total, product.currency)}`,
+          `• ${displayName} × ${quantity} — ${formatPrice(total, product.currency)}`,
           `Total produits : ${formatPrice(total, product.currency)}`,
           `Livraison ${product.deliveryNote}`,
           "",
@@ -356,10 +409,14 @@
       if (addButton) {
         const id = addButton.dataset.add;
         const quantity = Number(productGrid.querySelector(`[data-product-quantity="${id}"]`).textContent);
-        cart[id] = (cart[id] || 0) + quantity;
-        saveCart();
         const product = products.find(item => item.id === Number(id));
-        showToast(`${quantity} × ${product.name} ajouté(s) au panier`);
+        const variantSelect = productGrid.querySelector(`[data-variant="${id}"]`);
+        const variantIndex = variantSelect ? Number(variantSelect.value) : null;
+        const cartKey = variantIndex !== null ? `${id}:${variantIndex}` : id;
+        const variant = variantIndex !== null && product.variants ? product.variants[variantIndex] : null;
+        cart[cartKey] = (cart[cartKey] || 0) + quantity;
+        saveCart();
+        showToast(`${quantity} × ${variant ? `${product.name} — ${variant.label}` : product.name} ajouté(s) au panier`);
       }
       if (favorite) {
         favorite.classList.toggle("active");
@@ -389,17 +446,18 @@
       setTimeout(() => document.getElementById("searchInput").focus(), 300);
     });
     document.getElementById("checkoutButton").addEventListener("click", () => {
-      const entries = Object.entries(cart).map(([id, quantity]) => ({
-        product: products.find(item => item.id === Number(id)),
+      const entries = Object.entries(cart).map(([key, quantity]) => ({
+        key,
+        item: getCartItem(key),
         quantity
-      })).filter(item => item.product);
+      })).filter(entry => entry.item);
       if (!entries.length) return;
 
-      const total = entries.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      const orderLines = entries.map(({ product, quantity }) =>
-        `• ${product.name} × ${quantity} — ${formatPrice(product.price * quantity, product.currency)}`
+      const total = entries.reduce((sum, entry) => sum + entry.item.price * entry.quantity, 0);
+      const orderLines = entries.map(({ item, quantity }) =>
+        `• ${item.name} × ${quantity} — ${formatPrice(item.price * quantity, item.product.currency)}`
       );
-      const deliveryNotes = [...new Set(entries.map(({ product }) => product.deliveryNote))]
+      const deliveryNotes = [...new Set(entries.map(({ item }) => item.product.deliveryNote))]
         .map(note => `Livraison ${note}`);
       const message = [
         "Bonjour Pépites Market, je souhaite valider cette commande :",
@@ -451,17 +509,20 @@
       if (text.includes("coffret") || text.includes("cadeau") || text.includes("homme élégant")) {
         return "Le coffret cadeau homme élégant est à 10 000 FCFA. Il comprend une montre, une ceinture, un parfum, un bracelet et un portefeuille dans un écrin prêt à offrir. Livraison gratuite à Cotonou.";
       }
+      if (text.includes("blanchisseur") || text.includes("dentaire") || text.includes("dent")) {
+        return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
+      }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable multi-usage à 22 000 FCFA et un coffret cadeau homme élégant à 10 000 FCFA. La livraison de la console et de l'aspirateur coûte 1 000 FCFA à Cotonou ; celle de la table et du coffret est gratuite à Cotonou.";
+        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "La console R36S est à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA et le coffret cadeau homme élégant à 10 000 FCFA.";
+        return "La console R36S est à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage et de la console R36S coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit.";
+        return "La livraison de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage, de la console R36S et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
