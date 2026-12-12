@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pépites Market - Nos pépites du quotidien</title>
-  <meta name="description" content="Découvrez des accessoires, objets utiles et nouveautés technologiques.">
+  <meta name="description" content="Découvrez l’aspirateur de soin du visage pour aider à retirer les points noirs et les impuretés à la maison.">
   <link rel="icon" type="image/png" href="./assets/aspirateur-point-noir.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement">Console R36S : livraison 1 000 FCFA à Cotonou · Table : livraison gratuite partout à Cotonou · Coffret homme élégant : 10 000 FCFA · Aspirateur : 1 000 FCFA à Cotonou · Blanchisseur dentaire : livraison 1 000 FCFA à Cotonou</div>
+  <div class="announcement"><span class="holiday-tag">🎄 L’esprit de Noël s’installe</span> Aspirateur de soin du visage : 3 500 FCFA · Livraison 1 000 FCFA à Cotonou · Console R36S : 18 000 FCFA · Table : livraison gratuite · Coffret homme élégant : 10 000 FCFA</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -36,15 +36,16 @@
 
   <section class="hero">
     <div class="hero-inner">
+      <div class="holiday-lights" aria-hidden="true"></div>
       <div class="hero-copy">
-        <span class="eyebrow">Sélection gaming · Pépites</span>
-        <h1>Le jeu rétro, partout avec vous.</h1>
-        <p>Découvrez la console portable R36S : un format compact, un écran couleur et des commandes complètes pour vos sessions de jeu.</p>
-        <button class="hero-button" id="heroShop">Découvrir la R36S</button>
-        <span class="hero-note"><strong>Console R36S : 18 000 FCFA</strong><br>Livraison : 1 000 FCFA à Cotonou</span>
+        <span class="eyebrow">Sélection beauté · Pépites</span>
+        <h1>Une peau nette, à la maison.</h1>
+        <p>Découvrez l’aspirateur de soin du visage : il aide à retirer les points noirs, les impuretés et l’excès de sébum en toute simplicité.</p>
+        <button class="hero-button" id="heroShop">Découvrir l’aspirateur</button>
+        <span class="hero-note"><strong>Aspirateur : 3 500 FCFA</strong><br>Livraison : 1 000 FCFA à Cotonou</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/console-r36s.jpg" alt="Console de jeux portable R36S bleue présentée en main">
+        <img src="./assets/aspirateur-point-noir-achat.png" alt="Aspirateur de soin du visage pour retirer les points noirs">
       </div>
     </div>
   </section>
@@ -259,7 +260,7 @@
         `${product.name} ${product.seller} ${product.category} ${(product.benefits || []).join(" ")}`.toLowerCase().includes(query)
       );
 
-      if (sort === "featured") filtered.sort((a, b) => b.id - a.id);
+      if (sort === "featured") filtered.sort((a, b) => a.id - b.id);
       if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
       if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));

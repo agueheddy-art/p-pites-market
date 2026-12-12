@@ -44,6 +44,12 @@
       letter-spacing: .02em;
       padding: 9px 16px;
     }
+    .holiday-tag {
+      display: inline-block;
+      margin-right: 8px;
+      color: #ffe38a;
+      font-weight: 900;
+    }
 
     header {
       position: sticky;
@@ -150,6 +156,39 @@
         radial-gradient(ellipse at 82% 50%, rgba(176, 142, 82, .18), transparent 38%),
         linear-gradient(120deg, #171813, #29271f 65%, #393328);
       box-shadow: 0 20px 55px rgba(32, 20, 13, .2);
+    }
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      left: 6%;
+      right: 6%;
+      border-top: 1px solid rgba(255, 255, 255, .45);
+    }
+    .holiday-lights {
+      position: absolute;
+      z-index: 3;
+      top: 10px;
+      left: 6%;
+      right: 6%;
+      height: 14px;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, #ffd55c 0 3px, transparent 4px),
+        radial-gradient(circle, #f07867 0 3px, transparent 4px),
+        radial-gradient(circle, #8fd4aa 0 3px, transparent 4px),
+        radial-gradient(circle, #ffd55c 0 3px, transparent 4px),
+        radial-gradient(circle, #f07867 0 3px, transparent 4px),
+        radial-gradient(circle, #8fd4aa 0 3px, transparent 4px);
+      background-repeat: no-repeat;
+      background-size: 9px 10px;
+      background-position: 8% 2px, 24% 4px, 40% 2px, 58% 4px, 75% 2px, 92% 4px;
+      animation: holiday-glow 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes holiday-glow {
+      from { filter: brightness(.8); }
+      to { filter: brightness(1.35); }
     }
     .hero-copy {
       max-width: 520px;
@@ -432,6 +471,17 @@
       font-weight: 900;
     }
     .price-group { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .variant-select {
+      min-height: 34px;
+      margin-bottom: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 30px 6px 9px;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 800;
+    }
     .add-button {
       width: 42px;
       height: 42px;
@@ -829,5 +879,8 @@
     @media (max-width: 380px) {
       .product-grid { grid-template-columns: 1fr; }
       .product-image { height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .holiday-lights { animation: none; }
     }
   
