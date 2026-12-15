@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="announcement"><span class="holiday-tag">🎄 L’esprit de Noël s’installe</span> Aspirateur de soin du visage : 3 500 FCFA · Livraison 1 000 FCFA à Cotonou · Console R36S : 18 000 FCFA · Table : livraison gratuite · Coffret homme élégant : 10 000 FCFA</div>
+  <div class="announcement"><span class="holiday-tag">🎄 L’esprit de Noël s’installe</span> Game M15 : 13 000 FCFA · Livraison 1 000 FCFA à Cotonou · Aspirateur : 3 500 FCFA · Console R36S : 18 000 FCFA · Table : livraison gratuite · Coffret homme élégant : 10 000 FCFA</div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -38,14 +38,14 @@
     <div class="hero-inner">
       <div class="holiday-lights" aria-hidden="true"></div>
       <div class="hero-copy">
-        <span class="eyebrow">Sélection beauté · Pépites</span>
-        <h1>Une peau nette, à la maison.</h1>
-        <p>Découvrez l’aspirateur de soin du visage : il aide à retirer les points noirs, les impuretés et l’excès de sébum en toute simplicité.</p>
-        <button class="hero-button" id="heroShop">Découvrir l’aspirateur</button>
-        <span class="hero-note"><strong>Aspirateur : 3 500 FCFA</strong><br>Livraison : 1 000 FCFA à Cotonou</span>
+        <span class="eyebrow">Nouvelle arrivée · Pépites</span>
+        <h1>Game M15 4K sans fil.</h1>
+        <p>Profitez du jeu sans fil avec une connexion 2.4G, deux manettes incluses et une expérience en qualité 4K sur écran compatible.</p>
+        <button class="hero-button" id="heroShop">Découvrir le Game M15</button>
+        <span class="hero-note"><strong>Game M15 : 13 000 FCFA</strong><br>Livraison : 1 000 FCFA à Cotonou</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/aspirateur-point-noir-achat.png" alt="Aspirateur de soin du visage pour retirer les points noirs">
+        <img src="./assets/console-m15-4k.jpg" alt="Game M15 4K sans fil avec deux manettes">
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison de la table et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage, de la console R36S et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs de livraison sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
+      <p>La livraison de la table et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs de livraison sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -150,6 +150,22 @@
 
   <script>
     const products = [{
+      id: 6,
+      name: "Game M15 4K sans fil",
+      seller: "Pépites Market",
+      category: "Jeux & loisirs",
+      price: 13000,
+      currency: "XOF",
+      image: "./assets/console-m15-4k.jpg",
+      isNew: true,
+      deliveryNote: "1 000 FCFA à Cotonou · Hors Cotonou : à confirmer",
+      benefits: [
+        "Console 4K sans fil",
+        "Connexion 2.4G wireless",
+        "Deux manettes incluses",
+        "Stick de jeu pratique à brancher"
+      ]
+    }, {
       id: 1,
       name: "Aspirateur de soin du visage",
       seller: "Pépites Market",
@@ -260,7 +276,10 @@
         `${product.name} ${product.seller} ${product.category} ${(product.benefits || []).join(" ")}`.toLowerCase().includes(query)
       );
 
-      if (sort === "featured") filtered.sort((a, b) => a.id - b.id);
+      if (sort === "featured") filtered.sort((a, b) => {
+        if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+        return a.id - b.id;
+      });
       if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
       if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
@@ -270,6 +289,7 @@
         <article class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}" loading="lazy">
+            ${product.isNew ? `<span class="badge">Nouveau</span>` : ""}
             <button class="favorite" aria-label="Ajouter ${product.name} aux favoris" data-favorite="${product.id}">♥</button>
           </div>
           <div class="product-info">
@@ -498,6 +518,9 @@
 
     function getAssistantReply(message) {
       const text = message.toLowerCase();
+      if (text.includes("m15") || text.includes("game m15")) {
+        return "Le Game M15 4K sans fil est à 13 000 FCFA. Il fonctionne en 2.4G wireless et est livré avec deux manettes incluses. Livraison : 1 000 FCFA à Cotonou.";
+      }
       if (text.includes("r36s") || text.includes("console") || text.includes("jeu rétro")) {
         return "La console de jeux portable R36S est à 18 000 FCFA, avec une livraison à 1 000 FCFA à Cotonou. Hors Cotonou, les frais sont à confirmer. Elle propose plus de 20 000 jeux rétro préchargés (PlayStation, Nintendo, Game Boy et plus), un affichage 4K sur écran compatible, un écran couleur et deux sticks analogiques.";
       }
@@ -514,16 +537,16 @@
         return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Nous proposons un Game M15 4K sans fil à 13 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "La console R36S est à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Le Game M15 est à 13 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage, de la console R36S et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
+        return "La livraison de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
