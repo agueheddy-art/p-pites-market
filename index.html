@@ -36,14 +36,14 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Nouveau duo · Pépites</span>
-        <h1>Duo Pieds Doux & Nets.</h1>
-        <p>Une lime électrique rechargeable pour lisser les pieds, associée à une crème réparatrice hydratante Cindynal.</p>
-        <button class="hero-button" id="heroShop">Découvrir le duo</button>
-        <span class="hero-note"><strong>Duo : 4 500 FCFA</strong><br>Livraison gratuite à Cotonou</span>
+        <span class="eyebrow">Avant-première · Weloveya</span>
+        <h1>Mini ventilateur portable.</h1>
+        <p>Votre fraîcheur partout avec vous : un ventilateur compact, puissant, silencieux et rechargeable par USB.</p>
+        <button class="hero-button" id="heroShop">Découvrir le ventilateur</button>
+        <span class="hero-note"><strong>3 000 FCFA</strong><br>Livraison : 1 000 FCFA · Offre du 26 au 27 décembre</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/duo-pieds-doux-nets.png" alt="Duo Pieds Doux & Nets avec lime électrique rechargeable et crème réparatrice Cindynal">
+        <img src="./assets/mini-ventilateur-portable.png" alt="Mini ventilateur portable rechargeable par USB, puissant, silencieux et compact">
       </div>
     </div>
   </section>
@@ -97,7 +97,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l’aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
+      <p>La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle du mini ventilateur portable, de l’aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -148,6 +148,23 @@
 
   <script>
     const products = [{
+      id: 9,
+      name: "Mini ventilateur portable",
+      seller: "Pépites Market",
+      category: "Maison & bien-être",
+      price: 3000,
+      currency: "XOF",
+      image: "./assets/mini-ventilateur-portable.png",
+      isNew: true,
+      isFeatured: true,
+      deliveryNote: "1 000 FCFA",
+      benefits: [
+        "Rechargeable par USB",
+        "Puissant et silencieux",
+        "Compact et facile à transporter",
+        "Offre Weloveya du 26 au 27 décembre"
+      ]
+    }, {
       id: 8,
       name: "Duo Pieds Doux & Nets",
       seller: "Pépites Market",
@@ -309,6 +326,7 @@
       );
 
       if (sort === "featured") filtered.sort((a, b) => {
+        if (a.id === 9 || b.id === 9) return a.id === b.id ? 0 : a.id === 9 ? -1 : 1;
         if (a.id === 8) return -1;
         if (b.id === 8) return 1;
         if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
@@ -553,6 +571,9 @@
 
     function getAssistantReply(message) {
       const text = message.toLowerCase();
+      if (text.includes("ventilateur") || text.includes("weloveya")) {
+        return "Le mini ventilateur portable est à 3 000 FCFA, avec une livraison à 1 000 FCFA. Rechargeable par USB, il est puissant, silencieux et compact. Offre Weloveya du 26 au 27 décembre.";
+      }
       if (text.includes("duo") || text.includes("pieds doux") || text.includes("cindynal") || text.includes("lime électrique")) {
         return "Le Duo Pieds Doux & Nets est à 4 500 FCFA. Il comprend une lime électrique rechargeable pour lisser les pieds et une crème réparatrice Cindynal pour hydrater en profondeur. Livraison gratuite à Cotonou.";
       }
@@ -578,16 +599,16 @@
         return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil à 13 000 FCFA, un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Nous proposons le mini ventilateur portable à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil à 13 000 FCFA, un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 est à 13 000 FCFA, le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Le mini ventilateur portable est à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, le Game M15 à 13 000 FCFA, le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle de l'aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
+        return "La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle du mini ventilateur portable, de l'aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
