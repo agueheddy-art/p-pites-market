@@ -9,6 +9,12 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <div class="announcement">
+    <span class="holiday-tag">Communauté Pépites</span>
+    <a class="announcement-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+      Rejoindre le groupe WhatsApp
+    </a>
+  </div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
@@ -37,13 +43,18 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="eyebrow">Avant-première · Weloveya</span>
-        <h1>Mini ventilateur portable.</h1>
-        <p>Votre fraîcheur partout avec vous : un ventilateur compact, puissant, silencieux et rechargeable par USB.</p>
-        <button class="hero-button" id="heroShop">Découvrir le ventilateur</button>
-        <span class="hero-note"><strong>3 000 FCFA</strong><br>Livraison : 1 000 FCFA · Offre du 26 au 27 décembre</span>
+        <h1>Mini ventilateurs portables.</h1>
+        <p>Choisissez votre taille : petit ou grand ventilateur, compact, puissant, silencieux et rechargeable par USB.</p>
+        <div class="hero-actions">
+          <button class="hero-button" id="heroShop">Découvrir le ventilateur</button>
+          <a class="hero-whatsapp-button" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
+            Rejoindre le groupe WhatsApp
+          </a>
+        </div>
+        <span class="hero-note"><strong>2 000 FCFA petit · 3 000 FCFA grand</strong><br>Livraison : 1 000 FCFA · Offre du 26 au 27 décembre</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/mini-ventilateur-portable.png" alt="Mini ventilateur portable rechargeable par USB, puissant, silencieux et compact">
+        <img src="./assets/mini-ventilateur-portable.png" alt="Mini ventilateurs portables Weloveya, petit et grand modèle">
       </div>
     </div>
   </section>
@@ -162,7 +173,13 @@
         "Rechargeable par USB",
         "Puissant et silencieux",
         "Compact et facile à transporter",
+        "Petit modèle : 2 000 FCFA",
+        "Grand modèle : 3 000 FCFA",
         "Offre Weloveya du 26 au 27 décembre"
+      ],
+      variants: [
+        { label: "Petit ventilateur", price: 2000 },
+        { label: "Grand ventilateur", price: 3000 }
       ]
     }, {
       id: 8,
@@ -572,7 +589,7 @@
     function getAssistantReply(message) {
       const text = message.toLowerCase();
       if (text.includes("ventilateur") || text.includes("weloveya")) {
-        return "Le mini ventilateur portable est à 3 000 FCFA, avec une livraison à 1 000 FCFA. Rechargeable par USB, il est puissant, silencieux et compact. Offre Weloveya du 26 au 27 décembre.";
+        return "Le mini ventilateur portable existe en petit modèle à 2 000 FCFA et en grand modèle à 3 000 FCFA. La livraison coûte 1 000 FCFA. Les deux modèles sont rechargeables par USB, puissants, silencieux et compacts.";
       }
       if (text.includes("duo") || text.includes("pieds doux") || text.includes("cindynal") || text.includes("lime électrique")) {
         return "Le Duo Pieds Doux & Nets est à 4 500 FCFA. Il comprend une lime électrique rechargeable pour lisser les pieds et une crème réparatrice Cindynal pour hydrater en profondeur. Livraison gratuite à Cotonou.";
@@ -599,10 +616,10 @@
         return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons le mini ventilateur portable à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil à 13 000 FCFA, un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Nous proposons le mini ventilateur portable petit modèle à 2 000 FCFA ou grand modèle à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil à 13 000 FCFA, un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "Le mini ventilateur portable est à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, le Game M15 à 13 000 FCFA, le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Le petit mini ventilateur portable est à 2 000 FCFA et le grand à 3 000 FCFA. Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 à 13 000 FCFA, le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
