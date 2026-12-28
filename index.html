@@ -90,7 +90,7 @@
     </a>
     <p>Les belles trouvailles commencent ici.</p>
     <a class="footer-group-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Rejoindre le groupe WhatsApp</a>
-    <a class="footer-whatsapp" href="https://api.whatsapp.com/send?phone=22915824324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
+    <a class="footer-whatsapp" href="https://wa.me/22958243324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
     <button class="footer-link" id="openTerms">Conditions du site</button>
     <span class="footer-note">© 2026 Pépites Market</span>
   </footer>
@@ -152,12 +152,20 @@
     <div class="cart-footer">
       <div class="subtotal"><span>Sous-total</span><span id="subtotal">0 FCFA</span></div>
       <button class="checkout-button" id="checkoutButton" disabled>Valider sur WhatsApp</button>
+      <div class="cart-secondary-actions">
+        <button class="copy-order-button" id="copyOrderButton" type="button" disabled>Copier la commande</button>
+        <a class="cart-whatsapp-link" href="https://wa.me/2290158243324" aria-label="Ouvrir WhatsApp au +229 01 58 24 33 24 pour coller la commande">
+          <span>Ouvrir WhatsApp</span>
+          <strong>+229 01 58 24 33 24</strong>
+        </a>
+      </div>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status"></div>
 
   <script>
+    const WHATSAPP_PHONE = "22958243324";
     const products = [{
       id: 9,
       name: "Mini ventilateur portable",
@@ -401,7 +409,57 @@
     }
 
     function openWhatsApp(message) {
-      window.location.assign(`https://api.whatsapp.com/send?phone=22915824324&text=${encodeURIComponent(message)}`);
+      window.location.assign(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`);
+    }
+
+    function getCartOrderMessage() {
+      const entries = Object.entries(cart).map(([key, quantity]) => ({
+        item: getCartItem(key),
+        quantity
+      })).filter(entry => entry.item);
+      if (!entries.length) return "";
+
+      const total = entries.reduce((sum, entry) => sum + entry.item.price * entry.quantity, 0);
+      const orderLines = entries.map(({ item, quantity }) =>
+        `• ${item.name} × ${quantity} — ${formatPrice(item.price * quantity, item.product.currency)}`
+      );
+      const deliveryNotes = [...new Set(entries.map(({ item }) => item.product.deliveryNote))]
+        .map(note => `Livraison ${note}`);
+      return [
+        "Bonjour Pépites Market, je souhaite valider cette commande :",
+        ...orderLines,
+        `Total produits : ${formatPrice(total, "XOF")}`,
+        ...deliveryNotes,
+        "",
+        "Nom :",
+        "Adresse et ville de livraison :"
+      ].join("\n");
+    }
+
+    async function copyOrderToClipboard(message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(message);
+          return;
+        } catch (error) {
+          // Use the selection-based fallback when clipboard permission is unavailable.
+        }
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = message;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      let copied = false;
+      try {
+        textarea.select();
+        copied = document.execCommand("copy");
+      } finally {
+        textarea.remove();
+      }
+      if (!copied) throw new Error("Le navigateur n’a pas autorisé la copie.");
     }
 
     function renderCart() {
@@ -416,6 +474,7 @@
       document.getElementById("cartCount").textContent = count;
       document.getElementById("subtotal").textContent = formatPrice(subtotal, "XOF");
       document.getElementById("checkoutButton").disabled = count === 0;
+      document.getElementById("copyOrderButton").disabled = count === 0;
 
       const cartItems = document.getElementById("cartItems");
       cartItems.innerHTML = entries.length ? entries.map(({ key, item, quantity }) => `
@@ -537,29 +596,20 @@
       setTimeout(() => document.getElementById("searchInput").focus(), 300);
     });
     document.getElementById("checkoutButton").addEventListener("click", () => {
-      const entries = Object.entries(cart).map(([key, quantity]) => ({
-        key,
-        item: getCartItem(key),
-        quantity
-      })).filter(entry => entry.item);
-      if (!entries.length) return;
-
-      const total = entries.reduce((sum, entry) => sum + entry.item.price * entry.quantity, 0);
-      const orderLines = entries.map(({ item, quantity }) =>
-        `• ${item.name} × ${quantity} — ${formatPrice(item.price * quantity, item.product.currency)}`
-      );
-      const deliveryNotes = [...new Set(entries.map(({ item }) => item.product.deliveryNote))]
-        .map(note => `Livraison ${note}`);
-      const message = [
-        "Bonjour Pépites Market, je souhaite valider cette commande :",
-        ...orderLines,
-        `Total produits : ${formatPrice(total, "XOF")}`,
-        ...deliveryNotes,
-        "",
-        "Nom :",
-        "Adresse et ville de livraison :"
-      ].join("\n");
+      const message = getCartOrderMessage();
+      if (!message) return;
       openWhatsApp(message);
+    });
+    document.getElementById("copyOrderButton").addEventListener("click", async () => {
+      const message = getCartOrderMessage();
+      if (!message) return;
+      try {
+        await copyOrderToClipboard(message);
+        showToast("Commande copiée. Ouvrez WhatsApp et collez-la.");
+      } catch (error) {
+        console.error("Impossible de copier la commande :", error);
+        showToast("Copie impossible. Réessayez ou utilisez « Valider sur WhatsApp ».");
+      }
     });
     const termsDialog = document.getElementById("termsDialog");
     document.getElementById("openTerms").addEventListener("click", () => termsDialog.showModal());
