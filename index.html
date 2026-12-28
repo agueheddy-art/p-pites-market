@@ -212,7 +212,8 @@
       name: "Game M15 4K sans fil",
       seller: "Pépites Market",
       category: "Jeux & loisirs",
-      price: 13000,
+      price: 11500,
+      compareAtPrice: 13000,
       currency: "XOF",
       image: "./assets/console-m15-4k.jpg",
       isNew: true,
@@ -258,7 +259,8 @@
       name: "Table roulante réglable multi-usage",
       seller: "Pépites Market",
       category: "Maison & bureau",
-      price: 22000,
+      price: 19500,
+      compareAtPrice: 22000,
       currency: "XOF",
       image: "./assets/table-lit-roulante-reglable.jpg",
       deliveryNote: "gratuite partout à Cotonou",
@@ -273,7 +275,8 @@
       name: "Console de jeux portable R36S",
       seller: "Pépites Market",
       category: "Jeux & loisirs",
-      price: 18000,
+      price: 16000,
+      compareAtPrice: 18000,
       currency: "XOF",
       image: "./assets/console-r36s.jpg",
       deliveryNote: "1 000 FCFA à Cotonou · Hors Cotonou : à confirmer",
@@ -383,7 +386,10 @@
                     ${product.variants.map((variant, index) => `<option value="${index}">${variant.label}</option>`).join("")}
                   </select>
                   <span class="price" data-product-price="${product.id}">${formatPrice(product.variants[0].price, product.currency)}</span>
-                ` : `<span class="price">${formatPrice(product.price, product.currency)}</span>`}
+                ` : `
+                  ${product.compareAtPrice ? `<del class="price-old">${formatPrice(product.compareAtPrice, product.currency)}</del>` : ""}
+                  <span class="price">${formatPrice(product.price, product.currency)}</span>
+                `}
               </div>
               <div class="product-actions">
                 <div class="product-quantity" aria-label="Quantité de ${product.name}">
@@ -645,16 +651,16 @@
         return "Le Duo Pieds Doux & Nets est à 4 500 FCFA. Il comprend une lime électrique rechargeable pour lisser les pieds et une crème réparatrice Cindynal pour hydrater en profondeur. Livraison gratuite à Cotonou.";
       }
       if (text.includes("m15") || text.includes("game m15")) {
-        return "Le Game M15 4K sans fil est à 13 000 FCFA. Il fonctionne en 2.4G wireless et est livré avec deux manettes incluses. Livraison : 1 000 FCFA à Cotonou.";
+        return "Le Game M15 4K sans fil est en promotion à 11 500 FCFA (au lieu de 13 000 FCFA). Il fonctionne en 2.4G wireless et est livré avec deux manettes incluses. Livraison : 1 000 FCFA à Cotonou.";
       }
       if (text.includes("diffuseur") || text.includes("senteur") || text.includes("brume") || text.includes("étoil")) {
         return "Le diffuseur de senteur lumineux est à 5 000 FCFA. Il diffuse une odeur douce et parfumée, crée une brume et propose une projection lumineuse et étoilée. Livraison : 1 000 FCFA à Cotonou ; hors Cotonou, tarif à confirmer.";
       }
       if (text.includes("r36s") || text.includes("console") || text.includes("jeu rétro")) {
-        return "La console de jeux portable R36S est à 18 000 FCFA, avec une livraison à 1 000 FCFA à Cotonou. Hors Cotonou, les frais sont à confirmer. Elle propose plus de 20 000 jeux rétro préchargés (PlayStation, Nintendo, Game Boy et plus), un affichage 4K sur écran compatible, un écran couleur et deux sticks analogiques.";
+        return "La console de jeux portable R36S est en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), avec une livraison à 1 000 FCFA à Cotonou. Hors Cotonou, les frais sont à confirmer. Elle propose plus de 20 000 jeux rétro préchargés (PlayStation, Nintendo, Game Boy et plus), un affichage 4K sur écran compatible, un écran couleur et deux sticks analogiques.";
       }
       if (text.includes("table") || text.includes("roulante") || text.includes("bureau")) {
-        return "La table roulante réglable multi-usage est à 22 000 FCFA. Elle est réglable en hauteur, se déplace grâce à ses roulettes et offre plusieurs niveaux de rangement. Pratique près du canapé ou d'un fauteuil pour travailler, lire ou prendre un repas. Livraison gratuite partout à Cotonou.";
+        return "La table roulante réglable multi-usage est en promotion à 19 500 FCFA (au lieu de 22 000 FCFA). Elle est réglable en hauteur, se déplace grâce à ses roulettes et offre plusieurs niveaux de rangement. Pratique près du canapé ou d'un fauteuil pour travailler, lire ou prendre un repas. Livraison gratuite partout à Cotonou.";
       }
       if (text.includes("aspirateur") || text.includes("visage") || text.includes("points noirs")) {
         return "L’aspirateur de soin du visage est à 3 500 FCFA. Il aide à aspirer les points noirs, les impuretés et l’excès de sébum pour un soin du visage à la maison.";
@@ -666,10 +672,10 @@
         return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons le mini ventilateur portable petit modèle à 2 000 FCFA ou grand modèle à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil à 13 000 FCFA, un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S à 18 000 FCFA, un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable à 22 000 FCFA, un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Nous proposons le mini ventilateur portable petit modèle à 2 000 FCFA ou grand modèle à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable en promotion à 19 500 FCFA (au lieu de 22 000 FCFA), un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "Le petit mini ventilateur portable est à 2 000 FCFA et le grand à 3 000 FCFA. Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 à 13 000 FCFA, le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S à 18 000 FCFA, l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable à 22 000 FCFA, le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Le petit mini ventilateur portable est à 2 000 FCFA et le grand à 3 000 FCFA. Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 est en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S est en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable est en promotion à 19 500 FCFA (au lieu de 22 000 FCFA), le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
