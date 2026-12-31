@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pépites Market - Nos pépites du quotidien</title>
-  <meta name="description" content="Découvrez la sélection de produits du quotidien Pépites Market : beauté, maison, jeux et accessoires.">
+  <title>Pépites Market — Des trouvailles utiles au quotidien</title>
+  <meta name="description" content="Découvrez les trouvailles Pépites Market : maison, beauté, loisirs et cadeaux. Commandez directement sur WhatsApp à Cotonou.">
+  <meta name="theme-color" content="#382342">
   <link rel="icon" type="image/png" href="./assets/aspirateur-point-noir.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="announcement">
-    <span class="holiday-tag">Communauté Pépites</span>
+    <span class="holiday-tag">Livraison gratuite à Cotonou sur le déshydrateur</span>
     <a class="announcement-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
-      Rejoindre le groupe WhatsApp
+      Rejoindre la communauté
     </a>
   </div>
   <header>
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#" aria-label="Pépites Market accueil">
-        <span class="brand-mark">🌶️</span>
+        <span class="brand-mark">🧺</span>
         Pépites Market
       </a>
       <div class="nav-links">
@@ -42,28 +43,44 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Avant-première · Weloveya</span>
-        <h1>Mini ventilateurs portables.</h1>
-        <p>Choisissez votre taille : petit ou grand ventilateur, compact, puissant, silencieux et rechargeable par USB.</p>
+        <span class="eyebrow">Offre à la une · Stock limité</span>
+        <h1>Déshydrateur de fruits &amp; aliments.</h1>
+        <p>Séchez naturellement fruits, légumes, viande et herbes à la maison. Un séchage homogène et facile à utiliser.</p>
         <div class="hero-actions">
-          <button class="hero-button" id="heroShop">Découvrir le ventilateur</button>
-          <a class="hero-whatsapp-button" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">
-            Rejoindre le groupe WhatsApp
+          <button class="hero-button" id="heroShop">Voir le produit</button>
+          <a class="hero-whatsapp-button" href="https://wa.me/22958243324?text=Bonjour%20P%C3%A9pites%20Market%2C%20je%20souhaite%20commander%20le%20d%C3%A9shydrateur%20de%20fruits%20et%20aliments%20%C3%A0%2019%20000%20FCFA">
+            Commander sur WhatsApp
           </a>
         </div>
-        <span class="hero-note"><strong>2 000 FCFA petit · 3 000 FCFA grand</strong><br>Livraison : 1 000 FCFA · Offre du 26 au 27 décembre</span>
+        <span class="hero-note"><del class="hero-price-old">22 000 FCFA</del><strong>19 000 FCFA</strong><br>Livraison gratuite à Cotonou</span>
       </div>
       <div class="hero-product-visual">
-        <img src="./assets/mini-ventilateur-portable.png" alt="Mini ventilateurs portables Weloveya, petit et grand modèle">
+        <img src="./assets/deshydrateur-fruits-aliments.png" alt="Déshydrateur électrique de fruits et aliments à 19 000 FCFA, livraison gratuite à Cotonou">
       </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Les services Pépites Market">
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">✦</span>
+      <div><strong>Des trouvailles utiles</strong><span>Maison, beauté, loisirs et accessoires</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">↗</span>
+      <div><strong>Commande directe</strong><span>Échangez avec la boutique sur WhatsApp</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon" aria-hidden="true">⌖</span>
+      <div><strong>Livraison à Cotonou</strong><span>Les frais sont précisés sur chaque produit</span></div>
     </div>
   </section>
 
   <main id="boutique">
     <div class="shop-heading">
       <div>
-        <span class="eyebrow">Nos essentiels</span>
-        <h2>La sélection Pépites</h2>
+        <span class="eyebrow">À découvrir</span>
+        <h2>Les pépites du quotidien</h2>
+        <p>Des idées pratiques, pour la maison et pour vous.</p>
       </div>
     </div>
 
@@ -85,14 +102,14 @@
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#" aria-label="Pépites Market accueil">
-      <span class="brand-mark">🌶️</span>
+      <span class="brand-mark">🧺</span>
       Pépites Market
     </a>
     <p>Les belles trouvailles commencent ici.</p>
     <a class="footer-group-link" href="https://chat.whatsapp.com/F5TyeBAoWHk7V8YmdzthPM?s=sh&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Rejoindre le groupe WhatsApp</a>
     <a class="footer-whatsapp" href="https://wa.me/22958243324">WhatsApp · 01 58 24 33 24 · Cotonou</a>
     <button class="footer-link" id="openTerms">Conditions du site</button>
-    <span class="footer-note">© 2026 Pépites Market</span>
+    <span class="footer-note">© <span id="currentYear">2026</span> Pépites Market</span>
   </footer>
 
   <dialog class="terms-dialog" id="termsDialog" aria-labelledby="termsTitle">
@@ -108,7 +125,7 @@
       <h3>Produits et commandes</h3>
       <p>Les caractéristiques, le prix et la disponibilité de chaque article devront être indiqués sur sa fiche. Une demande de commande peut être envoyée par WhatsApp ; sa confirmation et son paiement restent à convenir avec la boutique.</p>
       <h3>Prix, paiement et livraison</h3>
-      <p>La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle du mini ventilateur portable, de l’aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
+      <p>La livraison du Duo Pieds Doux & Nets, de la table roulante et du déshydrateur de fruits et aliments est gratuite à Cotonou. Celle du mini ventilateur portable, de l’aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer ou à négocier selon le produit. Les moyens de paiement et délais devront être confirmés avant commande.</p>
       <h3>Retours et rétractation</h3>
       <p>La politique de retour et les modalités applicables aux consommateurs devront être définies et affichées avant toute commande, conformément aux règles en vigueur dans le pays de vente.</p>
       <h3>Données personnelles</h3>
@@ -166,6 +183,7 @@
 
   <script>
     const WHATSAPP_PHONE = "22958243324";
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
     const products = [{
       id: 9,
       name: "Mini ventilateur portable",
@@ -182,12 +200,30 @@
         "Puissant et silencieux",
         "Compact et facile à transporter",
         "Petit modèle : 2 000 FCFA",
-        "Grand modèle : 3 000 FCFA",
-        "Offre Weloveya du 26 au 27 décembre"
+        "Grand modèle : 3 000 FCFA"
       ],
       variants: [
         { label: "Petit ventilateur", price: 2000 },
         { label: "Grand ventilateur", price: 3000 }
+      ]
+    }, {
+      id: 10,
+      name: "Déshydrateur de fruits et aliments",
+      seller: "Pépites Market",
+      category: "Maison & cuisine",
+      price: 19000,
+      compareAtPrice: 22000,
+      currency: "XOF",
+      image: "./assets/deshydrateur-fruits-aliments.png",
+      isNew: true,
+      isFeatured: true,
+      deliveryNote: "gratuite à Cotonou",
+      benefits: [
+        "Séchage électrique pour fruits et aliments",
+        "Conserve naturellement les aliments",
+        "Idéal pour fruits, légumes, viande et herbes",
+        "Séchage homogène et économique",
+        "Facile à utiliser à la maison"
       ]
     }, {
       id: 8,
@@ -288,21 +324,6 @@
         "Coque bleue translucide"
       ]
     }, {
-      id: 4,
-      name: "Coffret cadeau homme élégant",
-      seller: "Pépites Market",
-      category: "Cadeaux & accessoires",
-      price: 10000,
-      currency: "XOF",
-      image: "./assets/coffret-cadeau-homme-elegant.jpg",
-      deliveryNote: "gratuite à Cotonou",
-      benefits: [
-        "Coffret chic complet prêt à offrir",
-        "Montre, ceinture, parfum, bracelet et portefeuille",
-        "Présentation élégante dans un écrin raffiné",
-        "Deux modèles disponibles : Noir & Argent ou Orange & Or"
-      ]
-    }, {
       id: 5,
       name: "Blanchisseur dentaire",
       seller: "Pépites Market",
@@ -354,6 +375,7 @@
       );
 
       if (sort === "featured") filtered.sort((a, b) => {
+        if (a.id === 10 || b.id === 10) return a.id === b.id ? 0 : a.id === 10 ? -1 : 1;
         if (a.id === 9 || b.id === 9) return a.id === b.id ? 0 : a.id === 9 ? -1 : 1;
         if (a.id === 8) return -1;
         if (b.id === 8) return 1;
@@ -647,6 +669,9 @@
       if (text.includes("ventilateur") || text.includes("weloveya")) {
         return "Le mini ventilateur portable existe en petit modèle à 2 000 FCFA et en grand modèle à 3 000 FCFA. La livraison coûte 1 000 FCFA. Les deux modèles sont rechargeables par USB, puissants, silencieux et compacts.";
       }
+      if (text.includes("déshydrateur") || text.includes("déshydrat") || text.includes("fruits") || text.includes("aliments séchés")) {
+        return "Le déshydrateur de fruits et aliments est en promotion à 19 000 FCFA au lieu de 22 000 FCFA. Il permet de sécher fruits, légumes, viande et herbes naturellement à la maison. Livraison gratuite à Cotonou ; hors Cotonou, tarif à confirmer.";
+      }
       if (text.includes("duo") || text.includes("pieds doux") || text.includes("cindynal") || text.includes("lime électrique")) {
         return "Le Duo Pieds Doux & Nets est à 4 500 FCFA. Il comprend une lime électrique rechargeable pour lisser les pieds et une crème réparatrice Cindynal pour hydrater en profondeur. Livraison gratuite à Cotonou.";
       }
@@ -665,23 +690,20 @@
       if (text.includes("aspirateur") || text.includes("visage") || text.includes("points noirs")) {
         return "L’aspirateur de soin du visage est à 3 500 FCFA. Il aide à aspirer les points noirs, les impuretés et l’excès de sébum pour un soin du visage à la maison.";
       }
-      if (text.includes("coffret") || text.includes("cadeau") || text.includes("homme élégant")) {
-        return "Le coffret cadeau homme élégant est à 10 000 FCFA. Il comprend une montre, une ceinture, un parfum, un bracelet et un portefeuille dans un écrin prêt à offrir. Livraison gratuite à Cotonou.";
-      }
       if (text.includes("blanchisseur") || text.includes("dentaire") || text.includes("dent")) {
         return "Le blanchisseur dentaire est disponible à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet. La livraison coûte 1 000 FCFA à Cotonou ; hors Cotonou, le tarif est à confirmer.";
       }
       if (text.includes("produit") || text.includes("catalogue") || text.includes("article")) {
-        return "Nous proposons le mini ventilateur portable petit modèle à 2 000 FCFA ou grand modèle à 3 000 FCFA, le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable en promotion à 19 500 FCFA (au lieu de 22 000 FCFA), un coffret homme élégant à 10 000 FCFA et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Nous proposons le mini ventilateur portable petit modèle à 2 000 FCFA ou grand modèle à 3 000 FCFA, le déshydrateur de fruits et aliments en promotion à 19 000 FCFA (au lieu de 22 000 FCFA), le Duo Pieds Doux & Nets à 4 500 FCFA, un Game M15 4K sans fil en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), un diffuseur de senteur lumineux à 5 000 FCFA, une console R36S en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), un aspirateur de soin du visage à 3 500 FCFA, une table roulante réglable en promotion à 19 500 FCFA (au lieu de 22 000 FCFA) et un blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("prix") || text.includes("promotion") || text.includes("promo")) {
-        return "Le petit mini ventilateur portable est à 2 000 FCFA et le grand à 3 000 FCFA. Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 est en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S est en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable est en promotion à 19 500 FCFA (au lieu de 22 000 FCFA), le coffret cadeau homme élégant à 10 000 FCFA et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
+        return "Le petit mini ventilateur portable est à 2 000 FCFA et le grand à 3 000 FCFA. Le déshydrateur de fruits et aliments est en promotion à 19 000 FCFA (au lieu de 22 000 FCFA). Le Duo Pieds Doux & Nets est à 4 500 FCFA, le Game M15 est en promotion à 11 500 FCFA (au lieu de 13 000 FCFA), le diffuseur de senteur lumineux à 5 000 FCFA, la console R36S est en promotion à 16 000 FCFA (au lieu de 18 000 FCFA), l’aspirateur de soin du visage à 3 500 FCFA, la table roulante réglable est en promotion à 19 500 FCFA (au lieu de 22 000 FCFA) et le blanchisseur dentaire à 5 000 FCFA le paquet de 14 sachets ou 500 FCFA le sachet.";
       }
       if (text.includes("panier") || text.includes("commande") || text.includes("acheter")) {
         return "Ajoutez vos articles au panier puis choisissez « Valider sur WhatsApp ». Votre récapitulatif sera envoyé au 01 58 24 33 24 à Cotonou.";
       }
       if (text.includes("livraison") || text.includes("retour") || text.includes("rembourse")) {
-        return "La livraison du Duo Pieds Doux & Nets, de la table roulante et du coffret cadeau homme élégant est gratuite partout à Cotonou. Celle du mini ventilateur portable, de l'aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
+        return "La livraison du Duo Pieds Doux & Nets, de la table roulante et du déshydrateur de fruits et aliments est gratuite à Cotonou. Celle du mini ventilateur portable, de l'aspirateur de soin du visage, du diffuseur de senteur, des consoles R36S et M15 et du blanchisseur dentaire coûte 1 000 FCFA à Cotonou. Hors Cotonou, les tarifs sont à confirmer.";
       }
       if (text.includes("condition") || text.includes("légal") || text.includes("vendeur")) {
         return "Les conditions du site sont accessibles en bas de page. Elles indiquent les informations à compléter avant le lancement.";
